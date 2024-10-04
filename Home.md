@@ -1,0 +1,25 @@
+# Welcome to the go-proxy wiki!
+
+## Commands line arguments
+
+| Argument          | Description                                                                                        | Example                             |
+| ----------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| empty             | start proxy server                                                                                 |                                     |
+| `validate`        | validate config and exit                                                                           |                                     |
+| `reload`          | trigger a force reload of config                                                                   |                                     |
+| `ls-config`       | list config and exit                                                                               | `go-proxy ls-config \| jq`          |
+| `ls-route`        | list proxy entries and exit                                                                        | `go-proxy ls-route \| jq`           |
+| `ls-icons`        | list icons from [dashboard-icons](https://github.com/walkxcode/dashboard-icons/tree/main) and exit | `go-proxy ls-icons \| grep adguard` |
+| `debug-ls-mtrace` | list middleware trace **(works only in debug mode)**                                               | `go-proxy debug-ls-mtrace \| jq`    |
+
+**run with `docker exec go-proxy /app/go-proxy <command>`**
+
+## Environment variables
+
+| Environment Variable           | Description                                 | Default          | Values        |
+| ------------------------------ | ------------------------------------------- | ---------------- | ------------- |
+| `GOPROXY_NO_SCHEMA_VALIDATION` | disable schema validation                   | `false`          | boolean       |
+| `GOPROXY_DEBUG`                | enable debug behaviors                      | `false`          | boolean       |
+| `GOPROXY_HTTP_ADDR`            | http server listening address               | `:80`            | `[host]:port` |
+| `GOPROXY_HTTPS_ADDR`           | https server listening address (if enabled) | `:443`           | `[host]:port` |
+| `GOPROXY_API_ADDR`             | api server listening address                | `127.0.0.1:8888` | `[host]:port` |
