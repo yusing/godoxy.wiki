@@ -11,7 +11,7 @@
 | description   | a short description shown under app name                                                                                                                                                                                                                                                                         | empty                                                                                         | string                                                                                                                                                           |
 | widget_config | _reserved (may support widgets in the future)_                                                                                                                                                                                                                                                                  | null                                                                                          | widget specific                                                                                                                                                  |
 
-# Example
+# Examples
 
 ## Docker compose
 ```yaml
