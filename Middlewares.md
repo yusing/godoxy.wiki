@@ -1,5 +1,47 @@
 # Middlewares
 
+## Use case example
+
+### Authentik (untested, experimental)
+
+```yaml
+# docker compose
+services:
+  ...
+  server:
+    ...
+    container_name: authentik
+    labels:
+      proxy.authentik.middlewares.redirect_http:
+      proxy.authentik.middlewares.set_x_forwarded:
+      proxy.authentik.middlewares.modify_request.add_headers: |
+        Strict-Transport-Security: "max-age=63072000" always
+
+  whoami:
+    image: containous/whoami
+    container_name: whoami
+    ports:
+      - 80
+    labels:
+      proxy.#1.middlewares.forward_auth.address: https://your_authentik_forward_address
+      proxy.#1.middlewares.forward_auth.trustForwardHeader: true
+      proxy.#1.middlewares.forward_auth.authResponseHeaders: |
+        X-authentik-username
+        X-authentik-groups
+        X-authentik-email
+        X-authentik-name
+        X-authentik-uid
+        X-authentik-jwt
+        X-authentik-meta-jwks
+        X-authentik-meta-outpost
+        X-authentik-meta-provider
+        X-authentik-meta-app
+        X-authentik-meta-version
+    restart: unless-stopped
+```
+
+[🔼Back to top](#middlewares)
+
 ## Available middlewares
 
 ### Redirect http
@@ -352,112 +394,6 @@ http:
         addAuthCookiesToResponse:
             - uid
             - session_id
-```
-
-[🔼Back to top](#middlewares)
-
-## Middleware Compose
-
-Middleware compose is a way to create reusable middlewares in file(s), just like docker compose.
-
-Files will be loaded from `config/middlewares`
-
-You may use them with `<middleware_name>@file`
-
-```yaml
-theGreatPretender:
-  - use: HideXForwarded
-  - use: ModifyRequest
-    setHeaders:
-      X-Real-IP: 6.6.6.6
-  - use: ModifyResponse
-    hideHeaders:
-      - X-Test3
-      - X-Test4
-
-notAuthenticAuthentik:
-  - use: RedirectHTTP
-  - use: ForwardAuth
-    address: https://authentik.company
-    trustForwardHeader: true
-    addAuthCookiesToResponse:
-      - session_id
-      - user_id
-    authResponseHeaders:
-      - X-Auth-SessionID
-      - X-Auth-UserID
-  - use: CustomErrorPage
-
-realIPAuthentik:
-  - use: RedirectHTTP
-  - use: RealIP
-    header: X-Real-IP
-    from:
-      - "127.0.0.0/8"
-      - "192.168.0.0/16"
-      - "172.16.0.0/12"
-    recursive: true
-  - use: ForwardAuth
-    address: https://authentik.company
-    trustForwardHeader: true
-
-testFakeRealIP:
-  - use: ModifyRequest
-    setHeaders:
-      CF-Connecting-IP: 127.0.0.1
-  - use: CloudflareRealIP
-```
-
-To them in your docker service
-
-```yaml
-services:
-  app:
-    labels:
-      proxy.#1.middlewares.theGreatPretender:
-      proxy.#1.middlewares.testFakeRealIP:
-```
-
-[🔼Back to top](#middlewares)
-
-## Examples
-
-### Authentik (untested, experimental)
-
-```yaml
-# docker compose
-services:
-  ...
-  server:
-    ...
-    container_name: authentik
-    labels:
-      proxy.authentik.middlewares.redirect_http:
-      proxy.authentik.middlewares.set_x_forwarded:
-      proxy.authentik.middlewares.modify_request.add_headers: |
-        Strict-Transport-Security: "max-age=63072000" always
-
-  whoami:
-    image: containous/whoami
-    container_name: whoami
-    ports:
-      - 80
-    labels:
-      proxy.#1.middlewares.forward_auth.address: https://your_authentik_forward_address
-      proxy.#1.middlewares.forward_auth.trustForwardHeader: true
-      proxy.#1.middlewares.forward_auth.authResponseHeaders: |
-        X-authentik-username
-        X-authentik-groups
-        X-authentik-email
-        X-authentik-name
-        X-authentik-uid
-        X-authentik-jwt
-        X-authentik-meta-jwks
-        X-authentik-meta-outpost
-        X-authentik-meta-provider
-        X-authentik-meta-app
-        X-authentik-meta-version
-    restart: unless-stopped
 ```
 
 [🔼Back to top](#middlewares)
