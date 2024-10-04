@@ -1,4 +1,58 @@
-# Config file example
+# Configurations
+
+## GoDoxy Docker compose example
+
+```yaml
+services:
+    frontend:
+        image: ghcr.io/yusing/go-proxy-frontend:latest
+        container_name: go-proxy-frontend
+        restart: unless-stopped
+        network_mode: host
+        # if you also want to proxy the WebUI and access it via gp.y.z
+        # labels:
+        #   - proxy.aliases=gp
+        #   - proxy.gp.port=3000
+
+        # Uncomment and change this if you have changed below
+        #
+        # environment:
+        #     GOPROXY_API_ADDR: 127.0.0.1:8888
+        depends_on:
+            - app
+    app:
+        image: ghcr.io/yusing/go-proxy:latest
+        container_name: go-proxy
+        restart: always
+        network_mode: host
+        environment:
+            # (Optional) change this to your timezone to get correct log timestamp
+            TZ: ETC/UTC
+
+            # Change these if you need
+            #
+            # GOPROXY_HTTP_ADDR: :80
+            # GOPROXY_HTTPS_ADDR: :443
+            # GOPROXY_API_ADDR: 127.0.0.1:8888
+        volumes:
+            - /var/run/docker.sock:/var/run/docker.sock
+            - ./config:/app/config
+
+            # (Optional) choose one of below to enable https
+            # 1. use existing certificate
+            # if your cert is not named `cert.crt` change `cert_path` in `config/config.yml`
+            # if your cert key is not named `priv.key` change `key_path` in `config/config.yml`
+
+            # - /path/to/certs:/app/certs
+
+            # 2. use autocert, certs will be stored in ./certs (or other path you specify)
+
+            # - ./certs:/app/certs
+```
+
+[🔼Back to top](#configurations)
+
+## Config file example
 
 ```yaml
 # Autocert (choose one below and uncomment to enable)
@@ -72,7 +126,7 @@ providers:
 # redirect_to_https: false
 ```
 
-# Include file example
+## Include file example
 
 ```yaml
 example: # matching `example.y.z`
@@ -97,3 +151,4 @@ example: # matching `example.y.z`
     description: An example app
     category: example
 ```
+[🔼Back to top](#configurations)
