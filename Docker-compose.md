@@ -39,6 +39,11 @@ services:
 
 **Parts surrounded by `[]` are optional**
 
+See also:
+- [Proxy properties](https://github.com/yusing/go-proxy/wiki/Proxy-Properties#proxy-properties)
+- [Homepage Properties](https://github.com/yusing/go-proxy/wiki/Homepage-configurations#properties)
+- [Middleware configurations](https://github.com/yusing/go-proxy/wiki/Middlewares)
+
 ### Syntax
 
 | Label                    | Description                                                                                                                                                         | Example                        | Default                     | Accepted values                                                           |
