@@ -71,3 +71,29 @@ providers:
 #
 # redirect_to_https: false
 ```
+
+# Include file example
+
+```yaml
+example: # matching `example.y.z`
+  scheme: https
+  host: 10.0.0.1
+  port: 80
+  path_patterns: # Check https://pkg.go.dev/net/http#hdr-Patterns-ServeMux for syntax
+    - GET / # accept any GET request
+    - POST /auth # for /auth and /auth/* accept only POST
+    - GET /home/{$} # for exactly /home
+  no_tls_verify: false
+  middlewares:
+    cidr_whitelist:
+      allow:
+        - 127.0.0.1
+        - 10.0.0.0/8
+      status_code: 403
+      message: "IP not allowed"
+  homepage:
+    name: Example App
+    icon: png/example.png
+    description: An example app
+    category: example
+```
