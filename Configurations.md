@@ -154,3 +154,47 @@ example: # matching `example.y.z`
     category: example
 ```
 [🔼Back to top](#configurations)
+
+## Multi docker nodes setup
+
+On the other node, e.g. _server-1_ running on `10.0.0.2`, run this docker compose
+
+```yml
+docker-proxy:
+  container_name: docker-proxy
+  image: tecnativa/docker-socket-proxy
+  privileged: true
+  environment:
+    - ALLOW_START=1
+    - ALLOW_STOP=1
+    - ALLOW_RESTARTS=1
+    - CONTAINERS=1
+    - EVENTS=1
+    - PING=1
+    - POST=1
+    - VERSION=1
+  volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  restart: always
+  ports:
+    - 10.0.0.2:2375:2375
+
+    # or less secure way
+    # - 2375:2375
+```
+
+Add it into your `config.yml`
+
+```yml
+autocert:
+  ...
+
+providers:
+  include:
+    ...
+  docker:
+    ...
+    server-1: tcp://10.0.0.2:2375
+```
+
+[🔼Back to top](#configurations)
