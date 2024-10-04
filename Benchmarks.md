@@ -42,7 +42,9 @@ Benchmarked with `wrk` and `traefik/whoami`'s `/bench` endpoint **(Last updated:
   Transfer/sec:      4.88MB
   ```
 
-## Local benchmark (client running wrk and `go-proxy` server are under same proxmox host but different LXCs)
+## Local benchmark
+
+client running `wrk` and `go-proxy` server are under same proxmox host but different LXCs
 
 - Direct connection
 
