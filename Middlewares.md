@@ -2,7 +2,9 @@
 
 ## Use case example
 
-### Authentik (untested, experimental)
+### Docker compose
+
+Authentik (untested, experimental)
 
 ```yaml
 # docker compose
@@ -38,6 +40,23 @@ services:
         X-authentik-meta-app
         X-authentik-meta-version
     restart: unless-stopped
+```
+
+### Include file
+
+```yaml
+openai:
+  host: https://api.openai.com/
+  middlewares:
+    cidr_whitelist:
+      allow:
+        - 127.0.0.1
+        - 10.0.0.0/16
+    modify_request:
+      set_headers:
+        Host: api.openai.com
+  homepage:
+    show: false
 ```
 
 [🔼Back to top](#middlewares)
