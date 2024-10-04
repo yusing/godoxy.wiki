@@ -126,6 +126,8 @@ providers:
 # redirect_to_https: false
 ```
 
+[🔼Back to top](#configurations)
+
 ## Include file example
 
 ```yaml
