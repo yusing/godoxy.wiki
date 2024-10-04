@@ -17,7 +17,7 @@ services:
         # Uncomment and change this if you have changed below
         #
         # environment:
-        #     GOPROXY_API_ADDR: 127.0.0.1:8888
+        #     NEXT_PUBLIC_GOPROXY_API_ADDR: 127.0.0.1:8888
         depends_on:
             - app
     app:
