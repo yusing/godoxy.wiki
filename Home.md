@@ -23,3 +23,9 @@
 | `GOPROXY_HTTP_ADDR`            | http server listening address               | `:80`            | `[host]:port` |
 | `GOPROXY_HTTPS_ADDR`           | https server listening address (if enabled) | `:443`           | `[host]:port` |
 | `GOPROXY_API_ADDR`             | api server listening address                | `127.0.0.1:8888` | `[host]:port` |
+
+## Use JSON Schema in VSCode
+
+Copy [`.vscode/settings.example.json`](.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
+
+[🔼Back to top](#table-of-content)
