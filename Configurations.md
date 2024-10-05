@@ -1,23 +1,21 @@
 # Configurations
 
-## GoDoxy Docker compose example
+## GoDoxy Docker Compose Example (simple)
 
 ```yaml
 services:
     frontend:
         image: ghcr.io/yusing/go-proxy-frontend:latest
+        # Nightly builds on my GitLab
+        # image: reg.6uo.me/yusing/godoxy-frontend:latest
         container_name: go-proxy-frontend
         restart: unless-stopped
         network_mode: host
-        # if you also want to proxy the WebUI and access it via gp.y.z
-        # labels:
-        #   - proxy.aliases=gp
-        #   - proxy.gp.port=3000
 
         # Uncomment and change this if you have changed below
         #
         # environment:
-        #     NEXT_PUBLIC_GOPROXY_API_ADDR: 127.0.0.1:8888
+        #     GOPROXY_API_ADDR: 127.0.0.1:8888
         depends_on:
             - app
     app:
@@ -48,6 +46,39 @@ services:
             # 2. use autocert, certs will be stored in ./certs (or other path you specify)
 
             # - ./certs:/app/certs
+```
+
+[🔼Back to top](#configurations)
+
+## GoDoxy Docker Compose Example (advanced)
+```yaml
+services:
+  frontend:
+    image: reg.6uo.me/yusing/godoxy-frontend:latest
+    container_name: go-proxy-frontend
+    restart: unless-stopped
+    network_mode: host
+    labels:
+      proxy.aliases: "home"
+      proxy.home.port: "3000"
+      proxy.home.middlewares.cidr_whitelist.status_code: "403"
+      proxy.home.middlewares.cidr_whitelist.message: "IP not allowed"
+      proxy.home.middlewares.cidr_whitelist.allow: |
+        - 10.0.4.0/22
+        - 10.0.14.0/22
+    depends_on:
+      - app
+  app:
+    image: reg.6uo.me/yusing/go-proxy:latest
+    container_name: go-proxy
+    restart: always
+    network_mode: host
+    environment:
+      - "TZ=Europe/Rome"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /shared/go-proxy:/app/config
+      - /shared/go-proxy/certs:/app/certs
 ```
 
 [🔼Back to top](#configurations)
