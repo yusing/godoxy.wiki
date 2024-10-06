@@ -26,7 +26,7 @@
 
 ## Use JSON Schema in VSCode
 
-Copy [`.vscode/settings.example.json`](.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
+Copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
 
 See also:
 
