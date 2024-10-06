@@ -28,4 +28,11 @@
 
 Copy [`.vscode/settings.example.json`](.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
 
+See also:
+
+- [Docker compose example](wiki/Configurations#godoxy-docker-compose-example-simple)
+- [Config file example](wiki/Configurations#config-file-example)
+- [Proxy Properties](wiki/Proxy-Properties)
+- [Homepage Properties](wiki/Homepage-configurations#properties)
+
 [🔼Back to top](#table-of-content)
