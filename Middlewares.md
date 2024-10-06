@@ -118,11 +118,11 @@ or
 - status code is not in range of 200 to 300, and
 - content type is `text/html`, `application/xhtml+xml` or `text/plain`
 
-Error page will be served:
+Error page will be served from:
 
-- from file `<statusCode>.html` if exists
-- otherwise from `404.html`
-- if they don't exist, original response will be served
+- file `<statusCode>.html` if exists
+- otherwise `404.html` if exists
+- else original response will be served
 
 ```yaml
 # docker labels
