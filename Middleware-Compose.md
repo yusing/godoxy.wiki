@@ -48,7 +48,7 @@ testFakeRealIP:
   - use: CloudflareRealIP
 ```
 
-To them in your docker service
+Add them in your docker service
 
 ```yaml
 services:
