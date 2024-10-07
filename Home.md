@@ -8,7 +8,7 @@
 | `validate`        | validate config and exit                                                                           |                                     |
 | `reload`          | trigger a force reload of config                                                                   |                                     |
 | `ls-config`       | list config and exit                                                                               | `go-proxy ls-config \| jq`          |
-| `ls-routes`       | list proxy entries and exit                                                                        | `go-proxy ls-route \| jq`           |
+| `ls-routes`       | list proxy entries and exit                                                                        | `go-proxy ls-routes \| jq`          |
 | `ls-icons`        | list icons from [dashboard-icons](https://github.com/walkxcode/dashboard-icons/tree/main) and exit | `go-proxy ls-icons \| grep adguard` |
 | `debug-ls-mtrace` | list middleware trace **(works only in debug mode)**                                               | `go-proxy debug-ls-mtrace \| jq`    |
 
