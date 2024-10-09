@@ -1,5 +1,10 @@
 # Welcome to the go-proxy wiki!
 
+## Docker Image
+
+**Stable**: `ghcr.io/yusing/go-proxy:latest`
+**Nightly**: `reg.6uo.me/yusing/go-proxy:latest`
+
 ## Commands line arguments
 
 | Argument          | Description                                                                                        | Example                             |
