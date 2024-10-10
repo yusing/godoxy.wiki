@@ -1,4 +1,4 @@
-# Welcome to the go-proxy wiki!
+# Welcome to the GoDoxy wiki!
 
 ## Docker Image
 
