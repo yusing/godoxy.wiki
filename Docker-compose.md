@@ -129,20 +129,14 @@ service_a:
 
 -   Container not showing up in proxies list
 
-    Please check that either `ports` or label `proxy.<alias>.port` is declared, e.g.
+    **(For external docker providers)** make sure `ports` is declared so that they're mapped to host, e.g.
 
     ```yaml
     services:
-      nginx-1: # Option 1
+      nginx-1:
         ...
         ports:
           - 80
-      nginx-2: # Option 2
-        ...
-        container_name: nginx-2
-        network_mode: host
-        labels:
-          proxy.nginx-2.port: 80
     ```
 
 -   Firewall issues
@@ -182,23 +176,17 @@ services:
             - proxy.aliases=adg,adg-dns,adg-setup
             - proxy.#1.port=80
             - proxy.#2.scheme=udp
-            - proxy.#2.port=20000:dns
+            - proxy.#2.port=20000:53
             - proxy.#3.port=3000
         volumes:
             - adg-work:/opt/adguardhome/work
             - adg-conf:/opt/adguardhome/conf
-        ports:
-            - 80
-            - 3000
-            - 53/udp
     mc:
         image: itzg/minecraft-server
         tty: true
         stdin_open: true
         container_name: mc
         restart: unless-stopped
-        ports:
-            - 25565
         labels:
             - proxy.mc.port=20001:25565
         environment:
@@ -226,8 +214,6 @@ services:
         container_name: nginx
         volumes:
             - nginx:/usr/share/nginx/html
-        ports:
-            - 80
         labels:
             proxy.idle_timeout: 1m
 ```
@@ -239,7 +225,7 @@ services:
 -   `adg-setup.yourdomain.com`: adguard setup (first time setup)
 -   `adg.yourdomain.com`: adguard dashboard
 -   `nginx.yourdomain.com`: nginx
--   `yourdomain.com:2000`: adguard dns (udp)
+-   `yourdomain.com:20000`: adguard dns (udp)
 -   `yourdomain.com:20001`: minecraft server
 -   `yourdomain.com:20002`: palworld server
 
