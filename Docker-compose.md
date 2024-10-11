@@ -9,7 +9,7 @@ All docker containers are proxied / port forwarded by default, **except any of t
   - it's from a provider name with exclamation mark **`!`** at the end **(explicit only)**, **OR**
   - container is detected as a database (from mountpoints and exposed ports)
 - container name has suffix `-old` (temporary container when container is renamed, etc.)
-- container don't have any port mapped to host
+- **(For external docker provider)** container don't have any port mapped to host
 
 ## Suggestions
 
