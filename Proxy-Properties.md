@@ -2,7 +2,7 @@
 
 | Property                                | Description                                                                                    | Default                                                                          | Allowed Values / Syntax                                                                                                                                             |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scheme`                                | proxy protocol                                                                                 | <ul><li>`http` for numeric port</li><li>`tcp` for `x:y` port</li></ul>           | `http`, `https`, `tcp`, `udp`                                                                                                                                       |
+| `scheme`                                | proxy protocol                                                                                 | <ul><li>`https` for numeric port ends with '443'</li><li>`http` for numeric port otherwise</li><li>`tcp` or `udp` based on container exposed port type (`tcp` for include file) for `x:y` port</li></ul>           | `http`, `https`, `tcp`, `udp`                                                                                                                                       |
 | `host`                                  | proxy host                                                                                     | <ul><li>Docker: docker client IP / hostname </li><li>File: `localhost`</li></ul> | IP address, hostname                                                                                                                                                |
 | `port`                                  | proxy port **(http/s)**                                                                        | first port returned from docker                                                  | number in range of `1 - 65535`                                                                                                                                      |
 | `port`                                  | proxy port **(tcp/udp)**                                                                       | `0:first_port`                                                                   | `x:y` <br><ul><li>**x**: port for `go-proxy` to listen on.<br>**x** can be 0, which means listen on a random port</li><li>**y**: port of target container</li></ul> |
@@ -11,3 +11,29 @@
 | `load_balance.<property>`               | enable and set field for specific load balancer                                                | N/A                                                                              | N/A                                                                                                                                                                 |
 | `middlewares.<middleware>[.<property>]` | enable and set field for specific middleware                                                   | N/A                                                                              | N/A                                                                                                                                                                 | Middleware specific<br>See [middlewares](https://github.com/yusing/go-proxy/wiki/middlewares) for more |
 | `homepage.<property>`                   | homepage specific properties                                                                   | N/A                                                                              | N/A                                                                                                                                                                 |
+
+# Examples
+
+```yaml
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:latest
+    container_name: gitlab
+    restart: always
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        # your config
+    labels: # using list style since github highlighting does not work well with '#' in key
+      - proxy.aliases=gitlab,gitlab-reg,gitlab-ssh
+      - proxy.#1.homepage.icon=@target/-/pwa-icons/logo-192.png
+      - proxy.#1.port=80
+      - proxy.#2.port=5050
+      - proxy.#2.homepage.show=false
+      - proxy.#3.port=22223:22
+      - proxy.#3.homepage.show=false
+    volumes:
+      - ./data/config:/etc/gitlab
+      - ./data/logs:/var/log/gitlab
+      - ./data/gitlab:/var/opt/gitlab
+    shm_size: 256m
+```
