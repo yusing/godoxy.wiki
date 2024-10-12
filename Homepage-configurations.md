@@ -20,12 +20,6 @@ services:
     image: gitlab/gitlab-ce:latest
     container_name: gitlab
     restart: always
-    environment:
-      ...
-    ports:
-      - 80
-      - 22/tcp
-      - 5050
     labels:
       - proxy.aliases=gitlab,gitlab-reg,gitlab-ssh
       - proxy.#1.homepage.icon=@target/-/pwa-icons/logo-192.png
