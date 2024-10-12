@@ -41,7 +41,6 @@ Set the same `load_balance.link` across all nodes
 services:
   whoami:
     image: traefik/whoami
-    container_name: whoami
     labels:
       proxy.whoami.load_balance.link: whoami
       proxy.whoami.load_balance.mode: round_robin
