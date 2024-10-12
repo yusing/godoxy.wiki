@@ -14,6 +14,8 @@
 
 # Examples
 
+## Docker compose
+
 ```yaml
 services:
   gitlab:
@@ -36,4 +38,17 @@ services:
       - ./data/logs:/var/log/gitlab
       - ./data/gitlab:/var/opt/gitlab
     shm_size: 256m
+```
+
+## Include file
+
+```yaml
+pbs:
+  host: 10.0.9.98
+  port: 8007
+  scheme: https
+  no_tls_verify: true
+  homepage:
+    name: Proxmox Backup Server
+    icon: png/proxmox.png
 ```
