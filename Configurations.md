@@ -80,7 +80,7 @@ services:
 
 [🔼Back to top](#configurations)
 
-## Config file example
+## Config file
 
 ```yaml
 providers:
@@ -186,11 +186,12 @@ redirect_to_https: false
 
 Simple
 
-`example.y.z` -> `https://localhost:443`
+`example.y.z` -> `https://localhost:8989`
 
 ```yaml
 example:
   scheme: https
+  port: 8989
 ```
 
 Advanced
