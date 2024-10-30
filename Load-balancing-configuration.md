@@ -11,6 +11,11 @@ _Currently only support HTTP(s) routes_
 |          |
 | link     | name and subdomain of load-balancer | N/A           | string                                                                 |
 | mode     | load-balance mode                   | `round_robin` | <ul><li>`round_robin`</li><li>`least_conn`</li><li>`ip_hash`</li></ul> |
+| options  | mode specific options               | N/A           | N/A                                                                    |
+
+## IP Hash Mode Options
+
+See [RealIP middleware](wiki/Middlewares#real-ip)
 
 # Examples
 

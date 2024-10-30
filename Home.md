@@ -22,13 +22,16 @@
 
 ## Environment variables
 
-| Environment Variable           | Description                                 | Default          | Values        |
-| ------------------------------ | ------------------------------------------- | ---------------- | ------------- |
-| `GOPROXY_NO_SCHEMA_VALIDATION` | disable schema validation                   | `false`          | boolean       |
-| `GOPROXY_DEBUG`                | enable debug behaviors                      | `false`          | boolean       |
-| `GOPROXY_HTTP_ADDR`            | http server listening address               | `:80`            | `[host]:port` |
-| `GOPROXY_HTTPS_ADDR`           | https server listening address (if enabled) | `:443`           | `[host]:port` |
-| `GOPROXY_API_ADDR`             | api server listening address                | `127.0.0.1:8888` | `[host]:port` |
+| Environment Variable           | Description                                                                | Default          | Values        |
+| ------------------------------ | -------------------------------------------------------------------------- | ---------------- | ------------- |
+| `GOPROXY_NO_SCHEMA_VALIDATION` | disable schema validation                                                  | `false`          | boolean       |
+| `GOPROXY_DEBUG`                | enable debug behaviors                                                     | `false`          | boolean       |
+| `GOPROXY_API_JWT_SECRET`       | base64 JWT secret for api server, generated with `openssl rand -base64 32` | random           | string        |
+| `GOPROXY_API_USER`             | API/WebUI login username                                                   | `admin`          | string        |
+| `GOPROXY_API_PASSWORD`         | API/WebUI login password                                                   | `password`       | string        |
+| `GOPROXY_HTTP_ADDR`            | http server listening address                                              | `:80`            | `[host]:port` |
+| `GOPROXY_HTTPS_ADDR`           | https server listening address (if enabled)                                | `:443`           | `[host]:port` |
+| `GOPROXY_API_ADDR`             | api server listening address                                               | `127.0.0.1:8888` | `[host]:port` |
 
 ## Use JSON Schema in VSCode
 
@@ -40,5 +43,6 @@ See also:
 - [Config file example](wiki/Configurations#config-file-example)
 - [Proxy Properties](wiki/Proxy-Properties)
 - [Homepage Properties](wiki/Homepage-configurations#properties)
+- [Health monitoring](wiki/Health-monitoring)
 
 [🔼Back to top](#table-of-content)

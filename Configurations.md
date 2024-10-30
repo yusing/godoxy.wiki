@@ -6,16 +6,9 @@
 services:
     frontend:
         image: ghcr.io/yusing/go-proxy-frontend:latest
-        # Nightly builds on my GitLab
-        # image: reg.6uo.me/yusing/godoxy-frontend:latest
         container_name: go-proxy-frontend
         restart: unless-stopped
         network_mode: host
-
-        # Uncomment and change this if you have changed below
-        #
-        # environment:
-        #     GOPROXY_API_ADDR: 127.0.0.1:8888
         depends_on:
             - app
     app:
@@ -26,12 +19,6 @@ services:
         environment:
             # (Optional) change this to your timezone to get correct log timestamp
             TZ: ETC/UTC
-
-            # Change these if you need
-            #
-            # GOPROXY_HTTP_ADDR: :80
-            # GOPROXY_HTTPS_ADDR: :443
-            # GOPROXY_API_ADDR: 127.0.0.1:8888
         volumes:
             - /var/run/docker.sock:/var/run/docker.sock
             - ./config:/app/config
@@ -58,6 +45,10 @@ services:
     container_name: go-proxy-frontend
     restart: unless-stopped
     network_mode: host
+    # Uncomment and change this if you have changed below for `app`
+    #
+    # environment:
+    #     GOPROXY_API_ADDR: 127.0.0.1:8888
     labels:
       proxy.aliases: "home"
       proxy.home.port: "3000"
@@ -75,6 +66,12 @@ services:
     network_mode: host
     environment:
       - "TZ=Europe/Rome"
+
+      # Change these if you need
+      #
+      # GOPROXY_HTTP_ADDR: :80
+      # GOPROXY_HTTPS_ADDR: :443
+      # GOPROXY_API_ADDR: 127.0.0.1:8888
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /shared/go-proxy:/app/config
@@ -86,80 +83,117 @@ services:
 ## Config file example
 
 ```yaml
-# Autocert (choose one below and uncomment to enable)
-#
-# 1. use existing cert
-#
-# autocert:
-#   provider: local
-#
-#   cert_path: certs/cert.crt         # optional, uncomment only if you need to change it
-#   key_path: certs/priv.key          # optional, uncomment only if you need to change it
-#
-# 2. cloudflare
-#
-# autocert:
-#   provider: cloudflare
-#   email: abc@gmail.com                            # ACME Email
-#   domains:                                        # a list of domains for cert registration
-#     - "*.y.z"                                     # remember to use double quotes to surround wildcard domain
-#   options:
-#     auth_token: c1234565789-abcdefghijklmnopqrst  # your zone API token
-#
-# 3. other providers, check docs/dns_providers.md for more
-
 providers:
-  # include files are standalone yaml files under `config/` directory
-  #
-  # include:
-  #   - file1.yml
-  #   - file2.yml
+  docker:
+    local: $DOCKER_HOST
+```
+
+### Config file structure
+
+The `config.yml` contains two main sections: 
+ - `autocert`: cert config (optional)
+ - `providers`: orchestrators (required)
+   - `include`: standalone files other than `config.yml` under `config/` (optional)
+   - `docker`: docker providers (optional)
+   - `notification`: notification config (optional)
+ - `match_domains`: a list of domains to match (optional)
+
+### Use existing SSL cert
+
+```yaml
+autocert:
+  provider: local
+
+  cert_path: certs/cert.crt # change it only when needed
+  key_path: certs/priv.key  # change it only when needed
+```
+
+### Automatic SSL cert with cloudflare
+```yaml
+autocert:
+  provider: cloudflare
+  email: abc@gmail.com # ACME Email
+  domains:             # a list of domains for cert registration
+    - "*.y.z"
+  options:
+    auth_token: c1234565789-abcdefghijklmnopqrst # your zone API token
+```
+
+### Automatic SSL cert with other DNS providers
+check [this](wiki/Supported-DNS‐01-Providers)
+
+### Orchestrators
+```yaml
+providers:
+  include:
+    - file1.yml
+    - file2.yml
 
   docker:
-    # $DOCKER_HOST implies environment variable `DOCKER_HOST` or unix:///var/run/docker.sock by default
+    # $DOCKER_HOST implies environment variable `DOCKER_HOST` or unix:///var/run/docker.sock (by default)
     local: $DOCKER_HOST
-    # explicit only mode
+
+    # explicit only mode:
     # only containers with explicit aliases will be proxied
     # add "!" after provider name to enable explicit only mode
-    #
-    # local!: $DOCKER_HOST
-    #
+    local!: $DOCKER_HOST
+  
     # add more docker providers if needed
-    # for value format, see https://docs.docker.com/reference/cli/dockerd/
+    # for address format, see https://docs.docker.com/reference/cli/dockerd/
     #
-    # remote-1: tcp://10.0.2.1:2375
-    # remote-2: ssh://root:1234@10.0.2.2
-# if match_domains not defined
-# any host = alias+[any domain] will match
-# i.e. https://app1.y.z       will match alias app1 for any domain y.z
-#  but https://app1.node1.y.z will only match alias "app.node1"
-#
-# if match_domains defined
-# only host = alias+[one of match_domains] will match
-# i.e. match_domains = [node1.my.app, my.site]
-# https://app1.my.app, https://app1.my.net, etc. will not match even if app1 exists
-# only https://*.node1.my.app and https://*.my.site will match
-#
-#
-# match_domains:
-#   - my.site
-#   - node1.my.app
+    remote-1: tcp://10.0.2.1:2375
+    remote-2: ssh://root:1234@10.0.2.2
 
-# Below are fixed options (non hot-reloadable)
+  notification:
+    # Gotify
+    gotify:
+      url: https://gotify.my.site
+      token: abcdef.12345
+    # more are coming...
+```
 
+### Match Domains
+
+```yaml
+match_domains:
+  - my.site
+  - node1.my.app
+```
+
+If no `match_domains` defined, any host of `alias.domain` will match
+ - https://app1.y.z will match alias `app1` for any domain in form of `y.z`
+ - https://app1.node1.y.z will only match alias `app.node1`
+
+If any `match_domains` defined, only host of `alias.[one of match_domains]` will match, for example: `match_domains: [node1.my.app, my.site]`
+
+- `https://app1.my.app`, `https://app1.my.net`, etc. will not match even if `app1` exists
+- only `https://*.node1.my.app` and `https://*.my.site` will match
+
+### Non-hotreloadable options
+
+```yaml
 # timeout for shutdown (in seconds)
-#
-# timeout_shutdown: 5
+timeout_shutdown: 5
 
 # global setting redirect http requests to https (if https available, otherwise this will be ignored)
 # proxy.<alias>.middlewares.redirect_http will override this
-#
-# redirect_to_https: false
+redirect_to_https: false
 ```
 
 [🔼Back to top](#configurations)
 
 ## Include file example
+
+Simple
+
+`example.y.z` -> `https://localhost:443`
+
+```yaml
+example:
+  scheme: https
+```
+
+Advanced
 
 ```yaml
 example: # matching `example.y.z`
