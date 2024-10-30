@@ -15,7 +15,7 @@ _Currently only support HTTP(s) routes_
 
 ## IP Hash Mode Options
 
-See [RealIP middleware](wiki/Middlewares#real-ip)
+See [RealIP middleware](Middlewares#real-ip)
 
 # Examples
 

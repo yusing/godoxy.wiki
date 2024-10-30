@@ -120,7 +120,7 @@ autocert:
 ```
 
 ### Automatic SSL cert with other DNS providers
-check [this](wiki/Supported-DNS‐01-Providers)
+check [this](Supported-DNS‐01-Providers)
 
 ### Orchestrators
 ```yaml

@@ -39,10 +39,10 @@ Copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/.vscod
 
 See also:
 
-- [Docker compose example](wiki/Configurations#godoxy-docker-compose-example-simple)
-- [Config file example](wiki/Configurations#config-file-example)
-- [Proxy Properties](wiki/Proxy-Properties)
-- [Homepage Properties](wiki/Homepage-configurations#properties)
-- [Health monitoring](wiki/Health-monitoring)
+- [Docker compose example](Configurations#godoxy-docker-compose-example-simple)
+- [Config file example](Configurations#config-file-example)
+- [Proxy Properties](Proxy-Properties)
+- [Homepage Properties](Homepage-configurations#properties)
+- [Health monitoring](Health-monitoring)
 
 [🔼Back to top](#table-of-content)
