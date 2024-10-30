@@ -41,6 +41,7 @@ See also:
 
 - [Docker compose example](Configurations#godoxy-docker-compose-example-simple)
 - [Config file example](Configurations#config-file-example)
+- [Custom Error Page](Middlewares#Custom-error-pages)
 - [Proxy Properties](Proxy-Properties)
 - [Homepage Properties](Homepage-configurations#properties)
 - [Health monitoring](Health-monitoring)

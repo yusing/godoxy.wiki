@@ -76,6 +76,8 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /shared/go-proxy:/app/config
       - /shared/go-proxy/certs:/app/certs
+      - /shared/go-proxy/error_pages:/app/error_pages
+      - /shared/go-proxy/middlewares:/app/middlewares
 ```
 
 [🔼Back to top](#configurations)
@@ -218,6 +220,12 @@ example: # matching `example.y.z`
     icon: png/example.png
     description: An example app
     category: example
+  healthcheck:
+    disable: false
+    use_get: true
+    path: /ping
+    interval: 5s
+    timeout: 2s
 ```
 [🔼Back to top](#configurations)
 

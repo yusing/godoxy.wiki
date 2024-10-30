@@ -4,14 +4,14 @@ Health monitoring is enabled by default for all services
 
 ## Properties
 
-| Property | Description                    | Default | Allowed Values / Syntax |
-| -------- | ------------------------------ | ------- | ----------------------- |
+| Property | Description                                      | Default | Allowed Values / Syntax |
+| -------- | ------------------------------------------------ | ------- | ----------------------- |
 |          |
-| disabled | disable health monitoring      | false   | boolean                 |
-| path     | **(HTTP/s only)** URL path     | empty   |
-| use_get  | use GET method instead of HEAD | false   | boolean                 |
-| interval | health check interval          | 5s      | duration                |
-| timeout  | health check timeout           | 5s      | duration                |
+| disable  | disable health monitoring                        | false   | boolean                 |
+| path     | **(HTTP/s only)** URL path                       | empty   |
+| use_get  | **(HTTP/s only)** use GET method instead of HEAD | false   | boolean                 |
+| interval | health check interval                            | 5s      | duration                |
+| timeout  | health check timeout                             | 5s      | duration                |
 
 ## Examples
 
