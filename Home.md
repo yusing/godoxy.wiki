@@ -27,7 +27,8 @@
 | `GOPROXY_NO_SCHEMA_VALIDATION` | disable schema validation                                                  | `true`           | boolean       |
 | `GOPROXY_DEBUG`                | enable debug behaviors                                                     | `false`          | boolean       |
 | `GOPROXY_API_JWT_SECRET`       | base64 JWT secret for api server, generated with `openssl rand -base64 32` | random           | string        |
-| `GOPROXY_API_USER`             | API/WebUI login username                                                   | `1h`             | duration      |
+| `GOPROXY_API_JWT_TOKEN_TTL`    | JWT token TTL                                                              | `1h`             | duration      |
+| `GOPROXY_API_USER`             | API/WebUI login username                                                   | `admin`          | string        |
 | `GOPROXY_API_PASSWORD`         | API/WebUI login password                                                   | `password`       | string        |
 | `GOPROXY_HTTP_ADDR`            | http server listening address                                              | `:80`            | `[host]:port` |
 | `GOPROXY_HTTPS_ADDR`           | https server listening address (if enabled)                                | `:443`           | `[host]:port` |
