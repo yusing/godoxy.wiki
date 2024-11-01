@@ -9,6 +9,7 @@ services:
         container_name: go-proxy-frontend
         restart: unless-stopped
         network_mode: host
+        env_file: .env
         depends_on:
             - app
     app:
@@ -16,9 +17,7 @@ services:
         container_name: go-proxy
         restart: always
         network_mode: host
-        environment:
-            # (Optional) change this to your timezone to get correct log timestamp
-            TZ: ETC/UTC
+        env_file: .env
         volumes:
             - /var/run/docker.sock:/var/run/docker.sock
             - ./config:/app/config
@@ -45,10 +44,7 @@ services:
     container_name: go-proxy-frontend
     restart: unless-stopped
     network_mode: host
-    # Uncomment and change this if you have changed below for `app`
-    #
-    # environment:
-    #     GOPROXY_API_ADDR: 127.0.0.1:8888
+    env_file: .env
     labels:
       proxy.aliases: "home"
       proxy.home.port: "3000"
@@ -64,17 +60,10 @@ services:
     container_name: go-proxy
     restart: always
     network_mode: host
-    environment:
-      - "TZ=Europe/Rome"
-
-      # Change these if you need
-      #
-      # GOPROXY_HTTP_ADDR: :80
-      # GOPROXY_HTTPS_ADDR: :443
-      # GOPROXY_API_ADDR: 127.0.0.1:8888
+    env_file: .env
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /shared/go-proxy:/app/config
+      - /shared/go-proxy/config:/app/config
       - /shared/go-proxy/certs:/app/certs
       - /shared/go-proxy/error_pages:/app/error_pages
       - /shared/go-proxy/middlewares:/app/middlewares
