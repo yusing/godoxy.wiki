@@ -229,6 +229,29 @@ app1:
       message: "IP not allowed" # default
 ```
 
+### Rate Limiter
+
+`average`: average number of requests per period
+`burst`: maximum number of requests allowed in a period
+`periods`: time period in format `number[unit]`
+
+```yaml
+# docker labels
+proxy.app1.middlewares.ratelimit.average: 100
+proxy.app1.middlewares.ratelimit.burst: 100
+proxy.app1.middlewares.ratelimit.periods: 1s # default: 1s
+
+# include file
+app1:
+  middlewares:
+    ratelimit:
+      average: 100
+      burst: 100
+      periods: 1s
+```
+
+[🔼Back to top](#middlewares)
+
 ### Modify request or response
 
 ```yaml
