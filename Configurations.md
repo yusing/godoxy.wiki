@@ -66,7 +66,6 @@ services:
       - /shared/go-proxy/config:/app/config
       - /shared/go-proxy/certs:/app/certs
       - /shared/go-proxy/error_pages:/app/error_pages
-      - /shared/go-proxy/middlewares:/app/middlewares
 ```
 
 [🔼Back to top](#configurations)
