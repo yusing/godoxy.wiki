@@ -75,7 +75,7 @@ _Note, `application_key` and `oauth2_config` **CANNOT** be used together_
 
 **CloudDNS** as an example
 
-1. Fork this repo, modify [autocert.go](../src/go-proxy/autocert.go#L305)
+1. Fork this repo, modify [internal/autocert/constants.go](https://github.com/yusing/go-proxy/blob/v0.7/internal/autocert/constants.go)
 
    ```go
    var providersGenMap = map[string]ProviderGenerator{
