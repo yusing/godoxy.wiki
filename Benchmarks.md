@@ -1,3 +1,5 @@
+# Benchmarks
+
 Benchmarked with `wrk` and `traefik/whoami`'s `/bench` endpoint **(Last updated: 2024-08-01)**
 
 ## Remote benchmark
@@ -44,7 +46,7 @@ Benchmarked with `wrk` and `traefik/whoami`'s `/bench` endpoint **(Last updated:
 
 ## Local benchmark
 
-client running `wrk` and `go-proxy` server are under same proxmox host but different LXCs
+client running `wrk` and GoDoxy server are under same proxmox host but different LXCs
 
 - Direct connection
 
@@ -65,7 +67,7 @@ client running `wrk` and `go-proxy` server are under same proxmox host but diffe
   Transfer/sec:     80.94MB
   ```
 
-- With `go-proxy` reverse proxy
+- With GoDoxy reverse proxy
 
   ```shell
   root@http-benchmark-client:~# wrk -t 10 -c 200 -d 10s -H "Host: bench.6uo.me" --latency http://10.0.1.7/bench

@@ -1,10 +1,13 @@
-- [Cloudflare](#cloudflare)
-- [CloudDNS](#clouddns)
-- [DuckDNS](#duckdns)
-- [OVHCloud](#ovhcloud)
-- [Implement other DNS providers](#implement-other-dns-providers)
+# Supported DNS-01 Providers
 
-# Cloudflare
+- [Supported DNS-01 Providers](#supported-dns-01-providers)
+  - [Cloudflare](#cloudflare)
+  - [CloudDNS](#clouddns)
+  - [DuckDNS](#duckdns)
+  - [OVHCloud](#ovhcloud)
+  - [Implement other DNS providers](#implement-other-dns-providers)
+
+## Cloudflare
 
 ```yaml
 autocert:
@@ -17,7 +20,7 @@ autocert:
 
 Follow [this guide](https://cloudkul.com/blog/automcatic-renew-and-generate-ssl-on-your-website-using-lego-client/) to create a new token with `Zone.DNS` read and edit permissions
 
-# CloudDNS
+## CloudDNS
 
 ```yaml
 autocert:
@@ -28,7 +31,7 @@ autocert:
         password:
 ```
 
-# DuckDNS
+## DuckDNS
 
 ```yaml
 autocert:
@@ -39,7 +42,7 @@ autocert:
 
 Tested by [earvingad](https://github.com/earvingad)
 
-# OVHCloud
+## OVHCloud
 
 ```yaml
 autocert:
@@ -71,7 +74,7 @@ _Note, `application_key` and `oauth2_config` **CANNOT** be used together_
     -   `client_id`
     -   `client_secret`
 
-# Implement other DNS providers
+## Implement other DNS providers
 
 **CloudDNS** as an example
 
@@ -87,7 +90,7 @@ _Note, `application_key` and `oauth2_config` **CANNOT** be used together_
 
 2. Go to [https://go-acme.github.io/lego/dns/clouddns](https://go-acme.github.io/lego/dns/clouddns/) and check for required config
 
-3. Build `go-proxy` with `make build`
+3. Build GoDoxy with `make build`
 
 4. Set required config in `config.yml` `autocert.options` section
 

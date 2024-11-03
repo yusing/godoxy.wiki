@@ -78,6 +78,7 @@ app1:
 ```
 
 nginx equivalent:
+
 ```nginx
 server {
     listen 80;
@@ -103,6 +104,7 @@ app1:
 ```
 
 nginx equivalent:
+
 ```nginx
 location / {
     try_files $uri $uri/ /error_pages/404.html =404;
@@ -125,7 +127,6 @@ proxy.app1.middlewares.real_ip.from: |
   192.168.0.0/16
   10.0.0.0/8
 proxy.app1.middlewares.real_ip.recursive: true
-
 # include file
 app1:
   middlewares:
@@ -139,6 +140,7 @@ app1:
 ```
 
 nginx equivalent:
+
 ```nginx
 location / {
     set_real_ip_from 127.0.0.1;
@@ -193,7 +195,7 @@ app1:
       cidr:
         - 10.0.0.0/8
         - 192.168.0.0/16
-      status_code: 403          # default
+      status_code: 403 # default
       message: "IP not allowed" # default
 ```
 
@@ -254,6 +256,7 @@ app1:
 ```
 
 nginx equivalent:
+
 ```nginx
 location / {
     add_header X-Custom-Header1 value1, value2;
@@ -281,6 +284,7 @@ app1:
 ```
 
 nginx equivalent:
+
 ```nginx
 location / {
     more_set_headers "X-Custom-Header1: value1, value2";
@@ -308,6 +312,7 @@ app1:
 ```
 
 nginx equivalent:
+
 ```nginx
 location / {
     more_clear_headers "X-Custom-Header1";
@@ -317,9 +322,9 @@ location / {
 
 [🔼Back to top](#middlewares)
 
-### X-Forwarded-* Headers
+### X-Forwarded-\* Headers
 
-#### Hide X-Forwarded-*
+#### Hide X-Forwarded-\*
 
 Remove `Forwarded` and `X-Forwarded-*` headers before request
 
@@ -334,9 +339,9 @@ app1:
       hide_x_forwarded:
 ```
 
-#### Set X-Forwarded-*
+#### Set X-Forwarded-\*
 
-Replace existing `X-Forwarded-*` headers with `go-proxy` provided headers
+Replace existing `X-Forwarded-*` headers with GoDoxy provided headers
 
 ```yaml
 # docker labels
@@ -354,6 +359,7 @@ app1:
 ### Forward Authorization header (experimental)
 
 Fields:
+
 - `address`: authentication provider URL _(required)_
 - `trust_forward_header`: whether to trust `X-Forwarded-*` headers from upstream proxies _(default: `false`)_
 - `auth_response_headers`: list of headers to copy from auth response _(default: empty)_
@@ -374,17 +380,18 @@ proxy.app1.middlewares.forward_auth.add_auth_cookies_to_response: |
 app1:
   middlewares:
     forward_authorization:
-        address: https://auth.example.com
-        trust_forward_header: true
-        auth_response_headers:
-            - X-Auth-Token
-            - X-Auth-User
-        add_auth_cookies_to_response:
-            - uid
-            - session_id
+      address: https://auth.example.com
+      trust_forward_header: true
+      auth_response_headers:
+        - X-Auth-Token
+        - X-Auth-User
+      add_auth_cookies_to_response:
+        - uid
+        - session_id
 ```
 
 Traefik equivalent:
+
 ```yaml
 # docker labels
 traefik.http.middlewares.authentik.forwardauth.address: https://auth.example.com
@@ -396,14 +403,14 @@ traefik.http.middlewares.authentik.forwardauth.addAuthCookiesToResponse: uid, se
 http:
   middlewares:
     forwardAuth:
-        address: https://auth.example.com
-        trustForwardHeader: true
-        authResponseHeaders:
-            - X-Auth-Token
-            - X-Auth-User
-        addAuthCookiesToResponse:
-            - uid
-            - session_id
+      address: https://auth.example.com
+      trustForwardHeader: true
+      authResponseHeaders:
+        - X-Auth-Token
+        - X-Auth-User
+      addAuthCookiesToResponse:
+        - uid
+        - session_id
 ```
 
 [🔼Back to top](#middlewares)

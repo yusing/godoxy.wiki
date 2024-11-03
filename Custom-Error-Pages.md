@@ -1,3 +1,5 @@
+# Custom Error Pages
+
 To enable custom error pages, mount a folder containing your `html`, `js`, `css` files to `/app/error_pages` of _go-proxy_ container **(subfolders are ignored, please place all files in root directory)**
 
 Any path under `error_pages` directory (e.g. `href` tag), should starts with `/$gperrorpage/`
