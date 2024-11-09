@@ -22,17 +22,18 @@
 
 ## Environment variables
 
-| Environment Variable          | Description                                                                | Default          | Values        |
-| ----------------------------- | -------------------------------------------------------------------------- | ---------------- | ------------- |
-| `GODOXY_NO_SCHEMA_VALIDATION` | disable schema validation                                                  | `true`           | boolean       |
-| `GODOXY_DEBUG`                | enable debug behaviors                                                     | `false`          | boolean       |
-| `GODOXY_API_JWT_SECRET`       | base64 JWT secret for api server, generated with `openssl rand -base64 32` | random           | string        |
-| `GODOXY_API_JWT_TOKEN_TTL`    | JWT token TTL                                                              | `1h`             | duration      |
-| `GODOXY_API_USER`             | API/WebUI login username                                                   | `admin`          | string        |
-| `GODOXY_API_PASSWORD`         | API/WebUI login password                                                   | `password`       | string        |
-| `GODOXY_HTTP_ADDR`            | http server listening address                                              | `:80`            | `[host]:port` |
-| `GODOXY_HTTPS_ADDR`           | https server listening address (if enabled)                                | `:443`           | `[host]:port` |
-| `GODOXY_API_ADDR`             | api server listening address                                               | `127.0.0.1:8888` | `[host]:port` |
+| Environment Variable          | Description                                                                | Default            | Values        |
+| ----------------------------- | -------------------------------------------------------------------------- | ------------------ | ------------- |
+| `GODOXY_NO_SCHEMA_VALIDATION` | disable schema validation                                                  | `true`             | boolean       |
+| `GODOXY_DEBUG`                | enable debug behaviors                                                     | `false`            | boolean       |
+| `GODOXY_API_JWT_SECRET`       | base64 JWT secret for api server, generated with `openssl rand -base64 32` | random             | string        |
+| `GODOXY_API_JWT_TOKEN_TTL`    | JWT token TTL                                                              | `1h`               | duration      |
+| `GODOXY_API_USER`             | API/WebUI login username                                                   | `admin`            | string        |
+| `GODOXY_API_PASSWORD`         | API/WebUI login password                                                   | `password`         | string        |
+| `GODOXY_HTTP_ADDR`            | http server listening address                                              | `:80`              | `[host]:port` |
+| `GODOXY_HTTPS_ADDR`           | https server listening address (if enabled)                                | `:443`             | `[host]:port` |
+| `GODOXY_API_ADDR`             | api server listening address                                               | `127.0.0.1:8888`   | `[host]:port` |
+| `GODOXY_PROMETHEUS_ADDR`      | Prometheus metrics server listening address                                | empty _(disabled)_ | `[host]:port` |
 
 ## Use JSON Schema in VSCode
 
