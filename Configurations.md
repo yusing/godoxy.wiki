@@ -80,13 +80,14 @@ providers:
 
 ### Config file structure
 
-The `config.yml` contains two main sections: 
+The `config.yml` contains four main sections: 
  - `autocert`: cert config (optional)
  - `providers`: orchestrators (required)
    - `include`: standalone files other than `config.yml` under `config/` (optional)
    - `docker`: docker providers (optional)
    - `notification`: notification config (optional)
  - `match_domains`: a list of domains to match (optional)
+ - `homepage`: homepage config (optional)
 
 ### Use existing SSL cert
 
@@ -158,6 +159,13 @@ If any `match_domains` defined, only host of `alias.[one of match_domains]` will
 
 - `https://app1.my.app`, `https://app1.my.net`, etc. will not match even if `app1` exists
 - only `https://*.node1.my.app` and `https://*.my.site` will match
+
+### Homepage Configurations
+
+```yaml
+homepage:
+  use_default_categories: true # default
+```
 
 ### Non-hotreloadable options
 
