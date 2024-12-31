@@ -107,12 +107,12 @@ _Note, `application_key` and `oauth2_config` **CANNOT** be used together_
    ```yaml
    autocert:
      ...
+     provider: clouddns
      options:
        client_id: bLsdFAks23429841238feb177a572aX
        email: you@example.com
        password: b9841238feb177a84330f
    ```
 
-5. Run with `GOPROXY_NO_SCHEMA_VALIDATION=1` and test if it works
-6. Commit and create pull request
+5. Commit and create pull request
 
