@@ -1,10 +1,14 @@
-# Welcome to the GoDoxy wiki!
+# Welcome to the GoDoxy v0.7 wiki
 
 ## Docker Image
 
 **Stable**: `ghcr.io/yusing/go-proxy:latest`
 
-**Nightly**: `reg.6uo.me/yusing/go-proxy:latest`
+**Nightly (unstable)**: `reg.6uo.me/yusing/go-proxy:latest`
+
+## Known issues
+
+- WebUi does not work when `GODOXY_API_ADDR` is changed _(wip)_
 
 ## Commands line arguments
 
@@ -22,18 +26,19 @@
 
 ## Environment variables
 
-| Environment Variable          | Description                                                                | Default            | Values        |
-| ----------------------------- | -------------------------------------------------------------------------- | ------------------ | ------------- |
-| `GODOXY_NO_SCHEMA_VALIDATION` | disable schema validation                                                  | `true`             | boolean       |
-| `GODOXY_DEBUG`                | enable debug behaviors                                                     | `false`            | boolean       |
-| `GODOXY_API_JWT_SECRET`       | base64 JWT secret for api server, generated with `openssl rand -base64 32` | random             | string        |
-| `GODOXY_API_JWT_TOKEN_TTL`    | JWT token TTL                                                              | `1h`               | duration      |
-| `GODOXY_API_USER`             | API/WebUI login username                                                   | `admin`            | string        |
-| `GODOXY_API_PASSWORD`         | API/WebUI login password                                                   | `password`         | string        |
-| `GODOXY_HTTP_ADDR`            | http server listening address                                              | `:80`              | `[host]:port` |
-| `GODOXY_HTTPS_ADDR`           | https server listening address (if enabled)                                | `:443`             | `[host]:port` |
-| `GODOXY_API_ADDR`             | api server listening address                                               | `127.0.0.1:8888`   | `[host]:port` |
-| `GODOXY_PROMETHEUS_ADDR`      | Prometheus metrics server listening address                                | empty _(disabled)_ | `[host]:port` |
+**Note: it also checks for environment variables prefixed with old `GOPROXY_`, or without prefix**
+
+| Environment Variable       | Description                                                                | Default            | Values        |
+| -------------------------- | -------------------------------------------------------------------------- | ------------------ | ------------- |
+| `GODOXY_DEBUG`             | enable debug behaviors                                                     | `false`            | boolean       |
+| `GODOXY_API_JWT_SECRET`    | base64 JWT secret for api server, generated with `openssl rand -base64 32` | random             | string        |
+| `GODOXY_API_JWT_TOKEN_TTL` | JWT token TTL                                                              | `1h`               | duration      |
+| `GODOXY_API_USER`          | API/WebUI login username                                                   | `admin`            | string        |
+| `GODOXY_API_PASSWORD`      | API/WebUI login password                                                   | `password`         | string        |
+| `GODOXY_HTTP_ADDR`         | http server listening address                                              | `:80`              | `[host]:port` |
+| `GODOXY_HTTPS_ADDR`        | https server listening address (if enabled)                                | `:443`             | `[host]:port` |
+| `GODOXY_API_ADDR`          | api server listening address                                               | `127.0.0.1:8888`   | `[host]:port` |
+| `GODOXY_PROMETHEUS_ADDR`   | Prometheus metrics server listening address                                | empty _(disabled)_ | `[host]:port` |
 
 ## Use JSON Schema in VSCode
 
@@ -41,9 +46,9 @@ Copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/.vscod
 
 See also:
 
--   [Docker compose example](Configurations#godoxy-docker-compose-example-simple)
--   [Config file example](Configurations#config-file-example)
--   [Custom Error Page](Middlewares#Custom-error-pages)
--   [Proxy Properties](Proxy-Properties)
--   [Homepage Properties](Homepage-configurations#properties)
--   [Health monitoring](Health-monitoring)
+- [Docker compose example](Configurations#godoxy-docker-compose-example-simple)
+- [Config file example](Configurations#config-file-example)
+- [Custom Error Page](Middlewares#Custom-error-pages)
+- [Proxy Properties](Proxy-Properties)
+- [Homepage Properties](Homepage-configurations#properties)
+- [Health monitoring](Health-monitoring)
