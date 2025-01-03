@@ -30,8 +30,9 @@ services:
     deploy:
       replicas: 10
     labels:
-      proxy.*.load_balance.link: whoami
-      proxy.*.load_balance.mode: round_robin
+      proxy.*.load_balance: |
+        link: whoami
+        mode: round_robin
     ports:
       - 80
     restart: unless-stopped
@@ -47,8 +48,9 @@ services:
     image: traefik/whoami
     container_name: whoami
     labels:
-      proxy.whoami.load_balance.link: whoami
-      proxy.whoami.load_balance.mode: round_robin
+      proxy.whoami.load_balance: |
+        link: whoami
+        mode: round_robin
     ports:
       - 80
     restart: unless-stopped

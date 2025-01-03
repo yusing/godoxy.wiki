@@ -180,19 +180,18 @@ app1:
 
 ```yaml
 # docker labels
-proxy.app1.middlewares.cidr_whitelist.allow: |
-  10.0.0.0/8
-  192.168.0.0/16
-# optional (default: 403)
-proxy.app1.middlewares.cidr_whitelist.status_code: 403
-# optional (default: "IP not allowed")
-proxy.app1.middlewares.cidr_whitelist.message: "IP not allowed"
+proxy.app1.middlewares.cidr_whitelist: |
+  allow:
+    - 10.0.0.0/8
+    - 192.168.0.0/16
+  status_code: 403
+  message: "IP not allowed"
 
 # include file
 app1:
   middlewares:
-    whitelist:
-      cidr:
+    cidr_whitelist:
+      allow:
         - 10.0.0.0/8
         - 192.168.0.0/16
       status_code: 403 # default
@@ -207,9 +206,10 @@ app1:
 
 ```yaml
 # docker labels
-proxy.app1.middlewares.ratelimit.average: 100
-proxy.app1.middlewares.ratelimit.burst: 100
-proxy.app1.middlewares.ratelimit.periods: 1s # default: 1s
+proxy.app1.middlewares.ratelimit: |
+  average: 100
+  burst: 100
+  periods: 1s
 
 # include file
 app1:
@@ -224,32 +224,47 @@ app1:
 
 ### Modify request or response
 
-```yaml
-# docker labels
-proxy.app1.middlewares.modify_request.field:
-proxy.app1.middlewares.modify_response.field:
+#### Supported variables
 
-# include file
-app1:
-  middlewares:
-    modify_request:
-      field:
-    modify_response:
-      field:
-```
+- `$req_method`: request http method
+- `$req_scheme`: request URL scheme (http/https)
+- `$req_host`: request host without port
+- `$req_port`: request port
+- `$req_addr`: request host with port (if present)
+- `$req_path`: request URL path
+- `$req_query`: raw query string
+- `$req_url`: full request URL
+- `$req_uri`: request URI (encoded path?query)
+- `$req_content_type`: request Content-Type header
+- `$req_content_length`: length of request body (if present)
+- `$remote_addr`: client's remote address (may changed by middlewares like `RealIP` and `CloudflareRealIP`)
+- `$remote_host`: client's remote ip parse from `$remote_addr`
+- `$remote_port`: client's remote port parse from `$remote_addr` (may be empty)
+- `$resp_content_type`: response Content-Type header
+- `$resp_content_length`: length response body
+- `$status_code`: response status code
+- `$upstream_name`: upstream server name (alias)
+- `$upstream_scheme`: upstream server scheme
+- `$upstream_host`: upstream server host
+- `$upstream_port`: upstream server port
+- `$upstream_addr`: upstream server address with port (if present)
+- `$upstream_url`: full upstream server URL
+- `$header(name)`: get request header by name
+- `$resp_header(name)`: get response header by name
+- `$arg(name)`: get URL query parameter by name
 
 #### Set headers
 
 ```yaml
 # docker labels
-proxy.app1.middlewares.modify_request.set_headers: |
+proxy.app1.middlewares.request.set_headers: |
   X-Custom-Header1: value1, value2
   X-Custom-Header2: value3
 
 # include file
 app1:
   middlewares:
-    modify_request:
+    request:
       set_headers:
         X-Custom-Header1: value1, value2
         X-Custom-Header2: value3
@@ -270,14 +285,14 @@ location / {
 
 ```yaml
 # docker labels
-proxy.app1.middlewares.modify_request.add_headers: |
+proxy.app1.middlewares.request.add_headers: |
   X-Custom-Header1: value1, value2
   X-Custom-Header2: value3
 
 # include file
 app1:
   middlewares:
-    modify_request:
+    request:
       add_headers:
         X-Custom-Header1: value1, value2
         X-Custom-Header2: value3

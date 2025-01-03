@@ -12,6 +12,7 @@
 | `middlewares.<middleware>[.<property>]` | enable and set field for specific middleware, [see this](Middlewares)                          | N/A                                                                                                                                                                                                      | N/A                                                                                                                                                             |
 | `homepage.<property>`                   | [homepage specific properties](Homepage-configurations)                                        | N/A                                                                                                                                                                                                      | N/A                                                                                                                                                             |
 | `healthcheck.<property>`                | [health monitoring specific properties](Health-monitoring)                                     | N/A                                                                                                                                                                                                      | N/A                                                                                                                                                             |
+| `access_log.<property>`                 | [access log specific properties](Access-Log)                                                   | N/A                                                                                                                                                                                                      | N/A                                                                                                                                                             |
 
 ## Examples
 
@@ -19,26 +20,18 @@
 
 ```yaml
 services:
-  gitlab:
-    image: gitlab/gitlab-ce:latest
-    container_name: gitlab
-    restart: always
-    environment:
-      GITLAB_OMNIBUS_CONFIG: |
-        # your config
+  app:
+    ...
     labels: # using list style since github highlighting does not work well with '#' in key
-      - proxy.aliases=gitlab,gitlab-reg,gitlab-ssh
-      - proxy.#1.homepage.icon=@target/-/pwa-icons/logo-192.png
-      - proxy.#1.port=80
-      - proxy.#2.port=5050
-      - proxy.#2.homepage.show=false
-      - proxy.#3.port=22223:22
-      - proxy.#3.homepage.show=false
-    volumes:
-      - ./data/config:/etc/gitlab
-      - ./data/logs:/var/log/gitlab
-      - ./data/gitlab:/var/opt/gitlab
-    shm_size: 256m
+      proxy.aliases: app,app-backend
+      proxy.app.port: 80
+      proxy.app-backend: |
+        port: 8080
+        healthcheck:
+          path: /ping
+          interval: 10s
+        homepage:
+          show: false
 ```
 
 ### Include file

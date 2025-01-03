@@ -1,75 +1,5 @@
 # Configurations
 
-## GoDoxy Docker Compose Example (simple)
-
-```yaml
-services:
-    frontend:
-        image: ghcr.io/yusing/go-proxy-frontend:latest
-        container_name: go-proxy-frontend
-        restart: unless-stopped
-        network_mode: host
-        env_file: .env
-        depends_on:
-            - app
-    app:
-        image: ghcr.io/yusing/go-proxy:latest
-        container_name: go-proxy
-        restart: always
-        network_mode: host
-        env_file: .env
-        volumes:
-            - /var/run/docker.sock:/var/run/docker.sock
-            - ./config:/app/config
-
-            # (Optional) choose one of below to enable https
-            # 1. use existing certificate
-            # if your cert is not named `cert.crt` change `cert_path` in `config/config.yml`
-            # if your cert key is not named `priv.key` change `key_path` in `config/config.yml`
-
-            # - /path/to/certs:/app/certs
-
-            # 2. use autocert, certs will be stored in ./certs (or other path you specify)
-
-            # - ./certs:/app/certs
-```
-
-[🔼Back to top](#configurations)
-
-## GoDoxy Docker Compose Example (advanced)
-```yaml
-services:
-  frontend:
-    image: reg.6uo.me/yusing/godoxy-frontend:latest
-    container_name: go-proxy-frontend
-    restart: unless-stopped
-    network_mode: host
-    env_file: .env
-    labels:
-      proxy.aliases: "home"
-      proxy.home.port: "3000"
-      proxy.home.middlewares.cidr_whitelist.status_code: "403"
-      proxy.home.middlewares.cidr_whitelist.message: "IP not allowed"
-      proxy.home.middlewares.cidr_whitelist.allow: |
-        - 10.0.4.0/22
-        - 10.0.14.0/22
-    depends_on:
-      - app
-  app:
-    image: reg.6uo.me/yusing/go-proxy:latest
-    container_name: go-proxy
-    restart: always
-    network_mode: host
-    env_file: .env
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - /shared/godoxy/config:/app/config
-      - /shared/godoxy/certs:/app/certs
-      - /shared/godoxy/error_pages:/app/error_pages
-```
-
-[🔼Back to top](#configurations)
-
 ## Config file
 
 ```yaml
@@ -80,40 +10,81 @@ providers:
 
 ### Config file structure
 
-The `config.yml` contains four main sections: 
- - `autocert`: cert config (optional)
- - `providers`: orchestrators (required)
-   - `include`: standalone files other than `config.yml` under `config/` (optional)
-   - `docker`: docker providers (optional)
-   - `notification`: notification config (optional)
- - `match_domains`: a list of domains to match (optional)
- - `homepage`: homepage config (optional)
+The `config.yml` contains the following main sections:
 
-### Use existing SSL cert
+- [`autocert`](#autocert-config): cert config _(optional)_
+- [`entrypoint`](#entrypoint-config): entrypoint config _(optional)_
+  - `middlewares`: middleware definitions _(optional)_
+  - `access_log`: access log config _(optional)_
+- [`providers`](#orchestrators): orchestrators **(required)**
+  - `include`: standalone files other than `config.yml` under `config/` _(optional)_
+  - `docker`: docker providers _(optional)_
+  - `notification`: notification config _(optional)_
+- [`match_domains`](#match-domains): a list of domains to match _(optional)_
+- [`homepage`](#homepage-configurations): homepage config _(optional)_
+
+### autocert config
+
+#### Use existing SSL cert
 
 ```yaml
 autocert:
   provider: local
 
   cert_path: certs/cert.crt # change it only when needed
-  key_path: certs/priv.key  # change it only when needed
+  key_path: certs/priv.key # change it only when needed
 ```
 
-### Automatic SSL cert with cloudflare
+#### Automatic SSL cert with cloudflare
+
 ```yaml
 autocert:
   provider: cloudflare
   email: abc@gmail.com # ACME Email
-  domains:             # a list of domains for cert registration
+  domains: # a list of domains for cert registration
     - "*.y.z"
   options:
     auth_token: c1234565789-abcdefghijklmnopqrst # your zone API token
 ```
 
-### Automatic SSL cert with other DNS providers
+#### Automatic SSL cert with other DNS providers
+
 check [this](Supported-DNS‐01-Providers)
 
+### Entrypoint config
+
+Check also:
+
+- [Middleware definitions](Middlewares)
+- [Access log](Access-Log)
+
+```yaml
+entrypoint:
+  middlewares:
+    - use: CIDRWhitelist
+      allow:
+        - "127.0.0.1"
+        - "10.0.0.0/8"
+        - "192.168.0.0/16"
+      status: 403
+      message: "Forbidden"
+
+  access_log:
+    format: combined
+    path: /app/logs/access.json.log
+    filters: ...
+    fields: ...
+```
+
+[🔼Back to top](#configurations)
+
 ### Orchestrators
+
+See also:
+
+- [Notifications](Notifications)
+- [Include file examples](#include-file-examples)
+
 ```yaml
 providers:
   include:
@@ -128,7 +99,7 @@ providers:
     # only containers with explicit aliases will be proxied
     # add "!" after provider name to enable explicit only mode
     local!: $DOCKER_HOST
-  
+
     # add more docker providers if needed
     # for address format, see https://docs.docker.com/reference/cli/dockerd/
     #
@@ -136,10 +107,14 @@ providers:
     remote-2: ssh://root:1234@10.0.2.2
 
   notification:
-    # Gotify
-    gotify:
+    - name: gotify
+      provider: gotify
       url: https://gotify.my.site
       token: abcdef.12345
+    - name: discord
+      provider: webhook
+      url: https://discord.com/api/webhooks/...
+      template: discord
     # more are coming...
 ```
 
@@ -152,8 +127,9 @@ match_domains:
 ```
 
 If no `match_domains` defined, any host of `alias.domain` will match
- - `https://app1.y.z` will match alias `app1` for any domain in form of `y.z`
- - `https://app1.node1.y.z` will only match alias `app.node1`
+
+- `https://app1.y.z` will match alias `app1` for any domain in form of `y.z`
+- `https://app1.node1.y.z` will only match alias `app.node1`
 
 If any `match_domains` defined, only host of `alias.[one of match_domains]` will match, for example: `match_domains: [node1.my.app, my.site]`
 
@@ -167,62 +143,6 @@ homepage:
   use_default_categories: true # default
 ```
 
-### Non-hotreloadable options
-
-```yaml
-# timeout for shutdown (in seconds)
-timeout_shutdown: 5
-
-# global setting redirect http requests to https (if https available, otherwise this will be ignored)
-# proxy.<alias>.middlewares.redirect_http will override this
-redirect_to_https: false
-```
-
-[🔼Back to top](#configurations)
-
-## Include file example
-
-Simple
-
-`example.y.z` -> `https://localhost:8989`
-
-```yaml
-example:
-  scheme: https
-  port: 8989
-```
-
-Advanced
-
-```yaml
-example: # matching `example.y.z`
-  scheme: https
-  host: 10.0.0.1
-  port: 80
-  path_patterns: # Check https://pkg.go.dev/net/http#hdr-Patterns-ServeMux for syntax
-    - GET / # accept any GET request
-    - POST /auth # for /auth and /auth/* accept only POST
-    - GET /home/{$} # for exactly /home
-  no_tls_verify: false
-  middlewares:
-    cidr_whitelist:
-      allow:
-        - 127.0.0.1
-        - 10.0.0.0/8
-      status_code: 403
-      message: "IP not allowed"
-  homepage:
-    name: Example App
-    icon: png/example.png
-    description: An example app
-    category: example
-  healthcheck:
-    disable: false
-    use_get: true
-    path: /ping
-    interval: 5s
-    timeout: 2s
-```
 [🔼Back to top](#configurations)
 
 ## Multi docker nodes setup
@@ -253,18 +173,122 @@ docker-proxy:
     # - 2375:2375
 ```
 
-Add it into your `config.yml`
+Add it into your `config.yml` under `providers.docker`
 
 ```yml
-autocert:
-  ...
-
 providers:
   include:
     ...
   docker:
     ...
     server-1: tcp://10.0.0.2:2375
+```
+
+[🔼Back to top](#configurations)
+
+## Include file examples
+
+### Simple
+
+`example.y.z` -> `https://localhost:8989`
+
+```yaml
+example:
+  scheme: https
+  port: 8989
+```
+
+### Advanced
+
+Like in docker compose, you can use x-properties in include files
+
+```yaml
+x-proxy: &proxy # this will be ignored in GoDoxy
+  scheme: https
+  healthcheck:
+    disable: true
+  middlewares:
+    hideXForwarded:
+    modifyRequest:
+      setHeaders:
+        Host: $req_host
+
+api.openai.com:
+  <<: *proxy # extends from x-proxy
+  host: api.openai.com
+api.groq.com:
+  <<: *proxy # extends from x-proxy
+  host: api.groq.com
+```
+
+### Full example
+
+```yaml
+example: # matching `example.y.z`
+  scheme: http
+  host: 10.0.0.254
+  port: 80
+  path_patterns: # Check https://pkg.go.dev/net/http#hdr-Patterns-ServeMux for syntax
+    - GET / # accept any GET request
+    - POST /auth # for /auth and /auth/* accept only POST
+    - GET /home/{$} # for exactly /home
+  healthcheck:
+    disabled: false
+    path: /
+    interval: 5s
+  load_balance:
+    link: app
+    mode: ip_hash
+    options:
+      header: X-Forwarded-For
+  middlewares:
+    cidr_whitelist:
+      allow:
+        - 127.0.0.1
+        - 10.0.0.0/8
+      status_code: 403
+      message: IP not allowed
+    hideXForwarded:
+  homepage:
+    name: Example App
+    icon: png/example.png
+    description: An example app
+    category: example
+  access_log:
+    buffer_size: 100
+    path: /var/log/example.log
+    filters:
+      status_codes:
+        values:
+          - 200-299
+          - 101
+      method:
+        values:
+          - GET
+      host:
+        values:
+          - example.y.z
+      headers:
+        negative: true
+        values:
+          - foo=bar
+          - baz
+      cidr:
+        values:
+          - 192.168.10.0/24
+    fields:
+      headers:
+        default: keep
+        config:
+          foo: redact
+      query:
+        default: drop
+        config:
+          foo: keep
+      cookies:
+        default: redact
+        config:
+          foo: keep
 ```
 
 [🔼Back to top](#configurations)

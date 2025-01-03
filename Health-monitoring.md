@@ -8,7 +8,7 @@ Health monitoring is enabled by default for all services
 | -------- | ------------------------------------------------ | ------- | ----------------------- |
 |          |
 | disable  | disable health monitoring                        | false   | boolean                 |
-| path     | **(HTTP/s only)** URL path                       | empty   |
+| path     | **(HTTP/s only)** URL path                       | empty   | empty or request URI starting with `/`  |
 | use_get  | **(HTTP/s only)** use GET method instead of HEAD | false   | boolean                 |
 | interval | health check interval                            | 5s      | duration                |
 | timeout  | health check timeout                             | 5s      | duration                |

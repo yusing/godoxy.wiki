@@ -6,45 +6,64 @@ All docker containers are proxied / port forwarded by default, **except any of t
 
 - label `proxy.exclude` is **true**
 - label `proxy.aliases` is not set **(not explicit)**, but
-  - it's from a provider name with exclamation mark **`!`** at the end **(explicit only)**, **OR**
+  - it's from a provider in explicit mode (**`!`** at the end of provider name, means explicit only), **OR**
   - container is detected as a database (from mountpoints and exposed ports)
-- container name has suffix `-old` (temporary container when container is renamed, etc.)
-- **(For external docker provider)** container don't have any port mapped to host
+- container name has suffix `-old` (temporary container when container being renamed, etc.)
+- **(For remote docker provider)** container don't have any port mapped to host
 
-## Suggestions
+## Prerequisites
 
 In order for labels to work correctly in `compose.yml`:
 
 1. `key: value` mapping is suggested for label, instead of `- key=value`
 2. you need to add `|` in the end for multiline strings.
 
-Example
+## Label syntax
 
-```yaml
-services:
-  app:
-    ...
-    container_name: app
-    labels:
-      proxy.app.middlewares.modify_request.set_headers: |
-        X-Custom-Header1: value1, value2
-        X-Custom-Header2: value3
-      proxy.app.middlewares.modify_request.hide_headers: |
-        X-Custom-Header4
-        X-Custom-Header5
-        X-Custom-Header6
-```
+There are three types of label syntaxes:
 
-## Labels
+1. full namespace
+   ```yaml
+   services:
+     app:
+       ...
+       labels:
+         proxy.app.middlewares.request.set_headers.X-Custom-Header1: value1,value2
+   ```
+2. multiline string as inline yaml
+   ```yaml
+   services:
+     app:
+       ...
+       labels:
+         proxy.app.middlewares.request.set_headers: |
+           X-Custom-Header1: value1
+           X-Custom-Header2: value2
+   ```
+3. mixed
+   ```yaml
+   services:
+     app:
+        ...
+        labels:
+          proxy.app.middlewares.request.set_headers: |
+            X-Custom-Header1: value1
+            X-Custom-Header2: value2
+          proxy.app.middlewares.request.hide_headers: |
+            - X-Custom-Header4
+            - X-Custom-Header5
+          proxy.app_backend: |
+            port: 8080
+            healthcheck:
+              path: /ping
+              interval: 10s
+   ```
+
+[🔼Back to top](#docker-compose)
+
+## Fields
 
 **Parts surrounded by `[]` are optional**
-
-See also:
-- [Proxy properties](Proxy-Properties#proxy-properties)
-- [Homepage Properties](Homepage-configurations#properties)
-- [Middleware configurations](Middlewares)
-
-### Syntax
 
 | Label                       | Description                                                                                                                                                         | Example                        | Default                     | Accepted values                                                           |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------- | ------------------------------------------------------------------------- |
@@ -59,85 +78,27 @@ See also:
 | `proxy.#<index>.<property>` | set field for specific alias at index (starting from **1**)                                                                                                         | `proxy.#3.port`                | N/A                         | N/A                                                                       |
 | `proxy.*.<property>`        | set field for all aliases                                                                                                                                           | `proxy.*.set_headers`          | N/A                         | N/A                                                                       |
 
-[🔼Back to top](#docker-compose)
+See also:
 
-
-
-#### Key-value mapping example
-
-Docker Compose
-
-```yaml
-services:
-  nginx:
-    ...
-    labels:
-      proxy.nginx.middlewares.modify_request.set_headers: | # remember to add the '|'
-        X-Custom-Header1: value1, value2
-        X-Custom-Header2: value3, value4
-```
-
-File Provider
-
-```yaml
-service_a:
-    host: service_a.internal
-    middlewares:
-        modify_request:
-            set_headers:
-                X-Custom-Header1: value1, value2
-                X-Custom-Header2: value3
-```
-
-[🔼Back to top](#docker-compose)
-
-#### List example
-
-Docker Compose
-
-```yaml
-services:
-  nginx:
-    ...
-    labels:
-      proxy.nginx.path_patterns: | # remember to add the '|'
-        GET /
-        POST /auth
-      proxy.nginx.middlewares.modify_request.hide_headers: | # remember to add the '|'
-        X-Custom-Header1
-        X-Custom-Header2
-```
-
-Include file
-
-```yaml
-service_a:
-    host: service_a.internal
-    path_patterns:
-        GET /
-        POST /auth
-    middlewares:
-        modify_request:
-            hide_headers:
-                - X-Custom-Header1
-                - X-Custom-Header2
-```
+- [Proxy properties](Proxy-Properties#proxy-properties)
+- [Homepage Properties](Homepage-configurations#properties)
+- [Middleware configurations](Middlewares)
 
 [🔼Back to top](#docker-compose)
 
 ## Troubleshooting
 
--   Container not showing up in proxies list
+- Container not showing up in proxies list
 
-    **(For external docker providers)** make sure `ports` is declared so that they're mapped to host, e.g.
+  **(For external docker providers)** make sure `ports` is declared so that they're mapped to host, e.g.
 
-    ```yaml
-    services:
-      nginx-1:
-        ...
-        ports:
-          - 80
-    ```
+  ```yaml
+  services:
+    nginx-1:
+      ...
+      ports:
+        - 80
+  ```
 
 ## Docker compose examples
 
@@ -145,70 +106,70 @@ More examples in [here](examples/)
 
 ```yaml
 volumes:
-    adg-work:
-    adg-conf:
-    mc-data:
-    palworld:
-    nginx:
+  adg-work:
+  adg-conf:
+  mc-data:
+  palworld:
+  nginx:
 services:
-    adg:
-        image: adguard/adguardhome
-        restart: unless-stopped
-        labels:
-            - proxy.aliases=adg,adg-dns,adg-setup
-            - proxy.#1.port=80
-            - proxy.#2.scheme=udp
-            - proxy.#2.port=20000:53
-            - proxy.#3.port=3000
-        volumes:
-            - adg-work:/opt/adguardhome/work
-            - adg-conf:/opt/adguardhome/conf
-    mc:
-        image: itzg/minecraft-server
-        tty: true
-        stdin_open: true
-        container_name: mc
-        restart: unless-stopped
-        labels:
-            - proxy.mc.port=20001:25565
-        environment:
-            - EULA=TRUE
-        volumes:
-            - mc-data:/data
-    palworld:
-        image: thijsvanloef/palworld-server-docker:latest
-        restart: unless-stopped
-        container_name: pal
-        stop_grace_period: 30s
-        ports:
-            - 8211/udp
-            - 27015/udp
-        labels:
-            - proxy.aliases=pal1,pal2
-            - proxy.*.scheme=udp
-            - proxy.#1.port=20002:8211
-            - proxy.#2.port=20003:27015
-        environment: ...
-        volumes:
-            - palworld:/palworld
-    nginx:
-        image: nginx
-        container_name: nginx
-        volumes:
-            - nginx:/usr/share/nginx/html
-        labels:
-            proxy.idle_timeout: 1m
+  adg:
+    image: adguard/adguardhome
+    restart: unless-stopped
+    labels:
+      proxy.aliases: adg,adg-dns,adg-setup
+      proxy.adg.port: 80
+      proxy.adg-dns: |
+        scheme: udp
+        port: 20000:53
+      proxy.adg-setup.port: 3000
+    volumes:
+      - adg-work:/opt/adguardhome/work
+      - adg-conf:/opt/adguardhome/conf
+  mc:
+    image: itzg/minecraft-server
+    tty: true
+    stdin_open: true
+    container_name: mc
+    restart: unless-stopped
+    labels:
+      proxy.mc.port: 20001:25565
+    environment:
+      - EULA=TRUE
+    volumes:
+      - mc-data:/data
+  palworld:
+    image: thijsvanloef/palworld-server-docker:latest
+    restart: unless-stopped
+    container_name: pal
+    stop_grace_period: 30s
+    expose:
+      - 8211/udp
+      - 27015/udp
+    labels:
+      proxy.pal.port: 20002:8211
+      proxy.pal2.port: 20003:27015
+      proxy.*.scheme: udp
+    environment: ...
+    volumes:
+      - palworld:/palworld
+  nginx:
+    image: nginx
+    container_name: nginx
+    volumes:
+      - nginx:/usr/share/nginx/html
+    labels:
+      proxy.idle_timeout: 1m
 ```
 
 [🔼Back to top](#docker-compose)
 
 ### Services URLs for above examples
 
--   `adg-setup.yourdomain.com`: adguard setup (first time setup)
--   `adg.yourdomain.com`: adguard dashboard
--   `nginx.yourdomain.com`: nginx
--   `yourdomain.com:20000`: adguard dns (udp)
--   `yourdomain.com:20001`: minecraft server
--   `yourdomain.com:20002`: palworld server
+- `adg-setup.yourdomain.com`: adguard setup (first time setup)
+- `adg.yourdomain.com`: adguard dashboard
+- `nginx.yourdomain.com`: nginx
+- `yourdomain.com:20000`: adguard dns (udp)
+- `yourdomain.com:20001`: minecraft server
+- `yourdomain.com:20002`: palworld server
 
 [🔼Back to top](#docker-compose)
