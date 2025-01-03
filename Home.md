@@ -2,9 +2,13 @@
 
 ## Docker Image
 
-**Stable**: `ghcr.io/yusing/go-proxy:latest`
+**Stable**:
+  - Proxy: `ghcr.io/yusing/go-proxy:latest`
+  - Frontend: `ghcr.io/yusing/go-proxy-frontend:latest`
 
-**Nightly (unstable)**: `reg.6uo.me/yusing/go-proxy:latest`
+**Nightly (unstable)**:
+  - Proxy: `yusing/godoxy-nightly`
+  - Frontend: `yusing/godoxy-frontend-nightly`
 
 ## Known issues
 
