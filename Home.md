@@ -2,17 +2,20 @@
 
 ## Docker Image
 
-**Stable**:
-  - Proxy: `ghcr.io/yusing/go-proxy:latest`
-  - Frontend: `ghcr.io/yusing/go-proxy-frontend:latest`
+**Stable**
 
-**Nightly (unstable)**:
-  - Proxy: `yusing/godoxy-nightly`
-  - Frontend: `yusing/godoxy-frontend-nightly`
+-   Proxy: `ghcr.io/yusing/go-proxy:latest`
+-   Frontend: `ghcr.io/yusing/go-proxy-frontend:latest`
+
+**Nightly (unstable)**
+
+-   Proxy: `yusing/godoxy-nightly`
+-   Frontend: `yusing/godoxy-frontend-nightly`
 
 ## Known issues
 
-- WebUi does not work when `GODOXY_API_ADDR` is changed _(wip)_
+-   WebUI does not work when `GODOXY_API_ADDR` is changed _(wip)_
+-   Idlewatcher may not work with streams (TCP / UDP) _(wip)_
 
 ## Commands line arguments
 
@@ -54,65 +57,65 @@ Copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/.vscod
 
 ```yaml
 services:
-  frontend:
-    image: ghcr.io/yusing/go-proxy-frontend:latest
-    container_name: go-proxy-frontend
-    restart: unless-stopped
-    network_mode: host
-    env_file: .env
-    depends_on:
-      - app
-  app:
-    image: ghcr.io/yusing/go-proxy:latest
-    container_name: go-proxy
-    restart: always
-    network_mode: host
-    env_file: .env
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./config:/app/config
-      - ./certs:/app/certs # to store obtained certs or load existing certs
+    frontend:
+        image: ghcr.io/yusing/go-proxy-frontend:latest
+        container_name: go-proxy-frontend
+        restart: unless-stopped
+        network_mode: host
+        env_file: .env
+        depends_on:
+            - app
+    app:
+        image: ghcr.io/yusing/go-proxy:latest
+        container_name: go-proxy
+        restart: always
+        network_mode: host
+        env_file: .env
+        volumes:
+            - /var/run/docker.sock:/var/run/docker.sock
+            - ./config:/app/config
+            - ./certs:/app/certs # to store obtained certs or load existing certs
 ```
 
 ### Advanced
 
 ```yaml
 services:
-  frontend:
-    image: reg.6uo.me/yusing/godoxy-frontend:latest
-    container_name: go-proxy-frontend
-    restart: unless-stopped
-    network_mode: host
-    env_file: .env
-    labels:
-      proxy.aliases: "home"
-      proxy.home.port: "3000"
-      proxy.home.middlewares.cidr_whitelist: |
-        status_code: "403"
-        message: "IP not allowed"
-        allow:
-            - 10.0.4.0/22
-            - 10.0.14.0/22
-    depends_on:
-      - app
-  app:
-    image: reg.6uo.me/yusing/go-proxy:latest
-    container_name: go-proxy
-    restart: always
-    network_mode: host
-    env_file: .env
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - /shared/godoxy/config:/app/config
-      - /shared/godoxy/certs:/app/certs
-      - /shared/godoxy/error_pages:/app/error_pages
+    frontend:
+        image: reg.6uo.me/yusing/godoxy-frontend:latest
+        container_name: go-proxy-frontend
+        restart: unless-stopped
+        network_mode: host
+        env_file: .env
+        labels:
+            proxy.aliases: "home"
+            proxy.home.port: "3000"
+            proxy.home.middlewares.cidr_whitelist: |
+                status_code: "403"
+                message: "IP not allowed"
+                allow:
+                    - 10.0.4.0/22
+                    - 10.0.14.0/22
+        depends_on:
+            - app
+    app:
+        image: reg.6uo.me/yusing/go-proxy:latest
+        container_name: go-proxy
+        restart: always
+        network_mode: host
+        env_file: .env
+        volumes:
+            - /var/run/docker.sock:/var/run/docker.sock
+            - /shared/godoxy/config:/app/config
+            - /shared/godoxy/certs:/app/certs
+            - /shared/godoxy/error_pages:/app/error_pages
 ```
 
 See also:
 
-- [Config file example](Configurations#config-file-example)
-- [Label syntax](Docker-compose#label-syntax)
-- [Custom Error Page](Middlewares#Custom-error-pages)
-- [Proxy Properties](Proxy-Properties)
-- [Homepage Properties](Homepage-configurations#properties)
-- [Health monitoring](Health-monitoring)
+-   [Config file example](Configurations#config-file-example)
+-   [Label syntax](Docker-compose#label-syntax)
+-   [Custom Error Page](Middlewares#Custom-error-pages)
+-   [Proxy Properties](Proxy-Properties)
+-   [Homepage Properties](Homepage-configurations#properties)
+-   [Health monitoring](Health-monitoring)
