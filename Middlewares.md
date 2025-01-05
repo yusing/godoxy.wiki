@@ -230,6 +230,8 @@ app1:
 
 ### Modify request or response
 
+**In docker compose, you need double dollar signs `$$` like `$$req_method` since single `$` is treated as environment variables.**
+
 #### Supported variables
 
 -   `$req_method`: request http method
@@ -265,7 +267,7 @@ app1:
 # docker labels
 proxy.app1.middlewares.request.set_headers: |
     X-Custom-Header1: value1, value2
-    X-Custom-Header2: value3
+    X-Real-IP: $$remote_host
 
 # include file
 app1:
@@ -273,7 +275,7 @@ app1:
         request:
             set_headers:
                 X-Custom-Header1: value1, value2
-                X-Custom-Header2: value3
+                X-Custom-Header2: $remote_host
 ```
 
 nginx equivalent:
