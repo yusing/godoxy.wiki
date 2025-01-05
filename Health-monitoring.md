@@ -1,17 +1,20 @@
 # Health monitoring
 
-Health monitoring is enabled by default for all services
+## Behaviors
+
+- Health monitoring is enabled by default for all proxied services
+- If docker healthcheck is enabled, it will be used first. In this case, `use_get` and `path` will be ignored.
+- In case docker healthcheck is not available (not enabled / failed to fetch), **GoDoxy** healthcheck will be used.
 
 ## Properties
 
-| Property | Description                                      | Default | Allowed Values / Syntax |
-| -------- | ------------------------------------------------ | ------- | ----------------------- |
-|          |
-| disable  | disable health monitoring                        | false   | boolean                 |
-| path     | **(HTTP/s only)** URL path                       | empty   | empty or request URI starting with `/`  |
-| use_get  | **(HTTP/s only)** use GET method instead of HEAD | false   | boolean                 |
-| interval | health check interval                            | 5s      | duration                |
-| timeout  | health check timeout                             | 5s      | duration                |
+| Property | Description | Default | Allowed Values / Syntax |
+| -------- | ----------- | ------- | ----------------------- |
+| disable | disable health monitoring | false | boolean |
+| path | **(HTTP/s only)** URL path | empty | empty or request URI starting with `/` |
+| use_get | **(HTTP/s only)** use GET method instead of HEAD | false | boolean |
+| interval | health check interval | 5s | duration |
+| timeout | health check timeout | 5s | duration |
 
 ## Examples
 
