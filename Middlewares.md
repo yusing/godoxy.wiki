@@ -1,5 +1,7 @@
 # Middlewares
 
+Middleware names are case / snake insensitive, `redirectHTTP`, `redirect_http`, `RedirectHttp` are all equivalent
+
 ## Use case example
 
 ### Docker compose
@@ -46,17 +48,17 @@ services:
 
 ```yaml
 openai:
-  host: https://api.openai.com/
-  middlewares:
-    cidr_whitelist:
-      allow:
-        - 127.0.0.1
-        - 10.0.0.0/16
-    modify_request:
-      set_headers:
-        Host: api.openai.com
-  homepage:
-    show: false
+    host: https://api.openai.com/
+    middlewares:
+        cidr_whitelist:
+            allow:
+                - 127.0.0.1
+                - 10.0.0.0/16
+        modify_request:
+            set_headers:
+                Host: api.openai.com
+    homepage:
+        show: false
 ```
 
 [🔼Back to top](#middlewares)
@@ -73,8 +75,8 @@ proxy.app1.middlewares.redirect_http:
 
 # include file
 app1:
-  middlewares:
-    redirect_http:
+    middlewares:
+        redirect_http:
 ```
 
 nginx equivalent:
@@ -99,8 +101,8 @@ proxy.app1.middlewares.custom_error_page:
 
 # include file
 app1:
-  middlewares:
-    custom_error_page:
+    middlewares:
+        custom_error_page:
 ```
 
 nginx equivalent:
@@ -123,20 +125,20 @@ Check https://nginx.org/en/docs/http/ngx_http_realip_module.html for explainatio
 # docker labels
 proxy.app1.middlewares.real_ip.header: X-Real-IP
 proxy.app1.middlewares.real_ip.from: |
-  - 127.0.0.1
-  - 192.168.0.0/16
-  - 10.0.0.0/8
+    - 127.0.0.1
+    - 192.168.0.0/16
+    - 10.0.0.0/8
 proxy.app1.middlewares.real_ip.recursive: true
 # include file
 app1:
-  middlewares:
-    real_ip:
-      header: X-Real-IP
-      from:
-        - 127.0.0.1
-        - 192.168.0.0/16
-        - 10.0.0.0/8
-      recursive: true
+    middlewares:
+        real_ip:
+            header: X-Real-IP
+            from:
+                - 127.0.0.1
+                - 192.168.0.0/16
+                - 10.0.0.0/8
+            recursive: true
 ```
 
 nginx equivalent:
@@ -158,11 +160,11 @@ location / {
 
 This is a preset for Cloudflare
 
-- `header`: `CF-Connecting-IP`
-- `from`: CIDR List of Cloudflare IPs from (updated every hour)
-  - https://www.cloudflare.com/ips-v4
-  - https://www.cloudflare.com/ips-v6
-- `recursive`: true
+-   `header`: `CF-Connecting-IP`
+-   `from`: CIDR List of Cloudflare IPs from (updated every hour)
+    -   https://www.cloudflare.com/ips-v4
+    -   https://www.cloudflare.com/ips-v6
+-   `recursive`: true
 
 ```yaml
 # docker labels
@@ -170,8 +172,8 @@ proxy.app1.middlewares.cloudflare_real_ip:
 
 # include file
 app1:
-  middlewares:
-    cloudflare_real_ip:
+    middlewares:
+        cloudflare_real_ip:
 ```
 
 [🔼Back to top](#middlewares)
@@ -181,21 +183,21 @@ app1:
 ```yaml
 # docker labels
 proxy.app1.middlewares.cidr_whitelist: |
-  allow:
-    - 10.0.0.0/8
-    - 192.168.0.0/16
-  status_code: 403
-  message: "IP not allowed"
+    allow:
+      - 10.0.0.0/8
+      - 192.168.0.0/16
+    status_code: 403
+    message: "IP not allowed"
 
 # include file
 app1:
-  middlewares:
-    cidr_whitelist:
-      allow:
-        - 10.0.0.0/8
-        - 192.168.0.0/16
-      status_code: 403 # default
-      message: "IP not allowed" # default
+    middlewares:
+        cidr_whitelist:
+            allow:
+                - 10.0.0.0/8
+                - 192.168.0.0/16
+            status_code: 403 # default
+            message: "IP not allowed" # default
 ```
 
 ### Rate Limiter
@@ -207,17 +209,17 @@ app1:
 ```yaml
 # docker labels
 proxy.app1.middlewares.ratelimit: |
-  average: 100
-  burst: 100
-  periods: 1s
+    average: 100
+    burst: 100
+    periods: 1s
 
 # include file
 app1:
-  middlewares:
-    ratelimit:
-      average: 100
-      burst: 100
-      periods: 1s
+    middlewares:
+        ratelimit:
+            average: 100
+            burst: 100
+            periods: 1s
 ```
 
 [🔼Back to top](#middlewares)
@@ -226,48 +228,48 @@ app1:
 
 #### Supported variables
 
-- `$req_method`: request http method
-- `$req_scheme`: request URL scheme (http/https)
-- `$req_host`: request host without port
-- `$req_port`: request port
-- `$req_addr`: request host with port (if present)
-- `$req_path`: request URL path
-- `$req_query`: raw query string
-- `$req_url`: full request URL
-- `$req_uri`: request URI (encoded path?query)
-- `$req_content_type`: request Content-Type header
-- `$req_content_length`: length of request body (if present)
-- `$remote_addr`: client's remote address (may changed by middlewares like `RealIP` and `CloudflareRealIP`)
-- `$remote_host`: client's remote ip parse from `$remote_addr`
-- `$remote_port`: client's remote port parse from `$remote_addr` (may be empty)
-- `$resp_content_type`: response Content-Type header
-- `$resp_content_length`: length response body
-- `$status_code`: response status code
-- `$upstream_name`: upstream server name (alias)
-- `$upstream_scheme`: upstream server scheme
-- `$upstream_host`: upstream server host
-- `$upstream_port`: upstream server port
-- `$upstream_addr`: upstream server address with port (if present)
-- `$upstream_url`: full upstream server URL
-- `$header(name)`: get request header by name
-- `$resp_header(name)`: get response header by name
-- `$arg(name)`: get URL query parameter by name
+-   `$req_method`: request http method
+-   `$req_scheme`: request URL scheme (http/https)
+-   `$req_host`: request host without port
+-   `$req_port`: request port
+-   `$req_addr`: request host with port (if present)
+-   `$req_path`: request URL path
+-   `$req_query`: raw query string
+-   `$req_url`: full request URL
+-   `$req_uri`: request URI (encoded path?query)
+-   `$req_content_type`: request Content-Type header
+-   `$req_content_length`: length of request body (if present)
+-   `$remote_addr`: client's remote address (may changed by middlewares like `RealIP` and `CloudflareRealIP`)
+-   `$remote_host`: client's remote ip parse from `$remote_addr`
+-   `$remote_port`: client's remote port parse from `$remote_addr` (may be empty)
+-   `$resp_content_type`: response Content-Type header
+-   `$resp_content_length`: length response body
+-   `$status_code`: response status code
+-   `$upstream_name`: upstream server name (alias)
+-   `$upstream_scheme`: upstream server scheme
+-   `$upstream_host`: upstream server host
+-   `$upstream_port`: upstream server port
+-   `$upstream_addr`: upstream server address with port (if present)
+-   `$upstream_url`: full upstream server URL
+-   `$header(name)`: get request header by name
+-   `$resp_header(name)`: get response header by name
+-   `$arg(name)`: get URL query parameter by name
 
 #### Set headers
 
 ```yaml
 # docker labels
 proxy.app1.middlewares.request.set_headers: |
-  X-Custom-Header1: value1, value2
-  X-Custom-Header2: value3
+    X-Custom-Header1: value1, value2
+    X-Custom-Header2: value3
 
 # include file
 app1:
-  middlewares:
-    request:
-      set_headers:
-        X-Custom-Header1: value1, value2
-        X-Custom-Header2: value3
+    middlewares:
+        request:
+            set_headers:
+                X-Custom-Header1: value1, value2
+                X-Custom-Header2: value3
 ```
 
 nginx equivalent:
@@ -286,16 +288,16 @@ location / {
 ```yaml
 # docker labels
 proxy.app1.middlewares.request.add_headers: |
-  X-Custom-Header1: value1, value2
-  X-Custom-Header2: value3
+    X-Custom-Header1: value1, value2
+    X-Custom-Header2: value3
 
 # include file
 app1:
-  middlewares:
-    request:
-      add_headers:
-        X-Custom-Header1: value1, value2
-        X-Custom-Header2: value3
+    middlewares:
+        request:
+            add_headers:
+                X-Custom-Header1: value1, value2
+                X-Custom-Header2: value3
 ```
 
 nginx equivalent:
@@ -314,16 +316,16 @@ location / {
 ```yaml
 # docker labels
 proxy.app1.middlewares.modify_request.hide_headers: |
-  X-Custom-Header1
-  X-Custom-Header2
+    X-Custom-Header1
+    X-Custom-Header2
 
 # include file
 app1:
-  middlewares:
-    modify_request:
-      hide_headers:
-        - X-Custom-Header1
-        - X-Custom-Header2
+    middlewares:
+        modify_request:
+            hide_headers:
+                - X-Custom-Header1
+                - X-Custom-Header2
 ```
 
 nginx equivalent:
@@ -349,9 +351,9 @@ proxy.app1.middlewares.modify_request.hide_x_forwarded:
 
 # include file
 app1:
-  middlewares:
-    modify_request:
-      hide_x_forwarded:
+    middlewares:
+        modify_request:
+            hide_x_forwarded:
 ```
 
 #### Set X-Forwarded-\*
@@ -364,9 +366,9 @@ proxy.app1.middlewares.modify_request.set_x_forwarded:
 
 # include file
 app1:
-  middlewares:
-    modify_request:
-      set_x_forwarded:
+    middlewares:
+        modify_request:
+            set_x_forwarded:
 ```
 
 [🔼Back to top](#middlewares)
@@ -375,34 +377,34 @@ app1:
 
 Fields:
 
-- `address`: authentication provider URL _(required)_
-- `trust_forward_header`: whether to trust `X-Forwarded-*` headers from upstream proxies _(default: `false`)_
-- `auth_response_headers`: list of headers to copy from auth response _(default: empty)_
-- `add_auth_cookies_to_response`: list of cookies to add to response _(default: empty)_
+-   `address`: authentication provider URL _(required)_
+-   `trust_forward_header`: whether to trust `X-Forwarded-*` headers from upstream proxies _(default: `false`)_
+-   `auth_response_headers`: list of headers to copy from auth response _(default: empty)_
+-   `add_auth_cookies_to_response`: list of cookies to add to response _(default: empty)_
 
 ```yaml
 # docker labels
 proxy.app1.middlewares.forward_auth.address: https://auth.example.com
 proxy.app1.middlewares.forward_auth.trust_forward_header: true
 proxy.app1.middlewares.forward_auth.auth_response_headers: |
-  - X-Auth-Token
-  - X-Auth-User
+    - X-Auth-Token
+    - X-Auth-User
 proxy.app1.middlewares.forward_auth.add_auth_cookies_to_response: |
-  - uid
-  - session_id
+    - uid
+    - session_id
 
 # include file
 app1:
-  middlewares:
-    forward_authorization:
-      address: https://auth.example.com
-      trust_forward_header: true
-      auth_response_headers:
-        - X-Auth-Token
-        - X-Auth-User
-      add_auth_cookies_to_response:
-        - uid
-        - session_id
+    middlewares:
+        forward_authorization:
+            address: https://auth.example.com
+            trust_forward_header: true
+            auth_response_headers:
+                - X-Auth-Token
+                - X-Auth-User
+            add_auth_cookies_to_response:
+                - uid
+                - session_id
 ```
 
 Traefik equivalent:
@@ -416,16 +418,16 @@ traefik.http.middlewares.authentik.forwardauth.addAuthCookiesToResponse: uid, se
 
 # standalone
 http:
-  middlewares:
-    forwardAuth:
-      address: https://auth.example.com
-      trustForwardHeader: true
-      authResponseHeaders:
-        - X-Auth-Token
-        - X-Auth-User
-      addAuthCookiesToResponse:
-        - uid
-        - session_id
+    middlewares:
+        forwardAuth:
+            address: https://auth.example.com
+            trustForwardHeader: true
+            authResponseHeaders:
+                - X-Auth-Token
+                - X-Auth-User
+            addAuthCookiesToResponse:
+                - uid
+                - session_id
 ```
 
 [🔼Back to top](#middlewares)
