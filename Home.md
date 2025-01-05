@@ -47,9 +47,9 @@
 | `GODOXY_API_ADDR`          | api server listening address                                               | `127.0.0.1:8888`   | `[host]:port` |
 | `GODOXY_PROMETHEUS_ADDR`   | Prometheus metrics server listening address                                | empty _(disabled)_ | `[host]:port` |
 
-## Use JSON Schema in VSCode
+## Use JSON Schema
 
-Copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
+Using JSON schema allows static checking in IDEs. For VSCode, copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/blob/v0.8/.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
 
 ## GoDoxy Docker Compose Examples
 
