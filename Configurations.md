@@ -51,6 +51,25 @@ autocert:
 
 check [this](Supported-DNS‐01-Providers)
 
+#### autocert troubleshooting
+
+If you have error obtaining cert, try the following:
+
+- set `LEGO_DISABLE_CNAME_SUPPORT=1` if your domain has a CNAME record
+- try another dns server
+
+```yaml
+services:
+  app:
+    container_name: godoxy
+    ...
+    environment:
+      - LEGO_DISABLE_CNAME_SUPPORT=1
+    dns:
+      - 1.1.1.1
+      - 1.1.1.2
+```
+
 ### Entrypoint config
 
 Check also:
