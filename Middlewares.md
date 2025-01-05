@@ -119,6 +119,10 @@ location / {
 
 Check https://nginx.org/en/docs/http/ngx_http_realip_module.html for explaination of options
 
+### Behaviors
+
+This middleware is used for setting `$remote_addr`, `$remote_host` from `real_ip.header` (i.e.) `X-Real-IP`. Doing so will also change the IP address in access log.
+
 #### Custom
 
 ```yaml
