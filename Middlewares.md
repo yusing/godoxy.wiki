@@ -285,6 +285,13 @@ location / {
 }
 ```
 
+Example use case (set `X-Real-IP` from remote IP):
+```yaml
+# docker labels
+proxy.app1.middlewares.request.set_headers: |
+    X-Real-IP: $remote_host
+```
+
 [🔼Back to top](#middlewares)
 
 #### Add headers
