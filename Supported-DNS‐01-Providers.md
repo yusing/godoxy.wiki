@@ -11,9 +11,9 @@
 
 ```yaml
 autocert:
-    provider: cloudflare
-    options:
-        auth_token:
+  provider: cloudflare
+  options:
+    auth_token:
 ```
 
 `auth_token` your zone API token
@@ -24,20 +24,20 @@ Follow [this guide](https://cloudkul.com/blog/automcatic-renew-and-generate-ssl-
 
 ```yaml
 autocert:
-    provider: clouddns
-    options:
-        client_id:
-        email:
-        password:
+  provider: clouddns
+  options:
+    client_id:
+    email:
+    password:
 ```
 
 ## DuckDNS
 
 ```yaml
 autocert:
-    provider: duckdns
-    options:
-        token:
+  provider: duckdns
+  options:
+    token:
 ```
 
 Tested by [earvingad](https://github.com/earvingad)
@@ -46,15 +46,15 @@ Tested by [earvingad](https://github.com/earvingad)
 
 ```yaml
 autocert:
-    provider: ovh
-    options:
-        api_endpoint:
-        application_key:
-        application_secret:
-        consumer_key:
-        oauth2_config:
-            client_id:
-            client_secret:
+  provider: ovh
+  options:
+    api_endpoint:
+    application_key:
+    application_secret:
+    consumer_key:
+    oauth2_config:
+      client_id:
+      client_secret:
 ```
 
 _Note, `application_key` and `oauth2_config` **CANNOT** be used together_
