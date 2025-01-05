@@ -347,13 +347,12 @@ Remove `Forwarded` and `X-Forwarded-*` headers before request
 
 ```yaml
 # docker labels
-proxy.app1.middlewares.modify_request.hide_x_forwarded:
+proxy.app1.middlewares.hide_x_forwarded:
 
 # include file
 app1:
     middlewares:
-        modify_request:
-            hide_x_forwarded:
+        hide_x_forwarded:
 ```
 
 #### Set X-Forwarded-\*
@@ -362,13 +361,12 @@ Replace existing `X-Forwarded-*` headers with GoDoxy provided headers
 
 ```yaml
 # docker labels
-proxy.app1.middlewares.modify_request.set_x_forwarded:
+proxy.app1.middlewares.set_x_forwarded:
 
 # include file
 app1:
     middlewares:
-        modify_request:
-            set_x_forwarded:
+        set_x_forwarded:
 ```
 
 [🔼Back to top](#middlewares)
