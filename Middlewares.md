@@ -2,6 +2,8 @@
 
 Middleware names are case / snake insensitive, `redirectHTTP`, `redirect_http`, `RedirectHttp` are all equivalent
 
+**Note: middleware execution does not follow labels / yaml order, if order matters, use [middleware compose](Middleware-Compose)**
+
 ## Use case example
 
 ### Docker compose
