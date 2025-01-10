@@ -25,6 +25,10 @@ The `config.yml` contains the following main sections:
 
 ### autocert config
 
+See also:
+
+- [Certificates and domain matching](Certificates-and-domain-matching)
+
 #### Use existing SSL cert
 
 ```yaml
@@ -139,21 +143,15 @@ providers:
 
 ### Match Domains
 
+See also:
+
+- [Certificates and domain matching](Certificates-and-domain-matching)
+
 ```yaml
 match_domains:
   - my.site
   - node1.my.app
 ```
-
-If no `match_domains` defined, any host of `alias.domain` will match
-
-- `https://app1.y.z` will match alias `app1` for any domain in form of `y.z`
-- `https://app1.node1.y.z` will only match alias `app.node1`
-
-If any `match_domains` defined, only host of `alias.[one of match_domains]` will match, for example: `match_domains: [node1.my.app, my.site]`
-
-- `https://app1.my.app`, `https://app1.my.net`, etc. will not match even if `app1` exists
-- only `https://*.node1.my.app` and `https://*.my.site` will match
 
 ### Homepage Configurations
 
