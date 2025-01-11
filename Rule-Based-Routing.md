@@ -2,6 +2,8 @@
 
 **Experimental, current available on nightly image `yusing/godoxy-nightly`**
 
+**Everything, including syntax, may change until this feature is considered user-friendly, complete and stable.**
+
 ## Fields
 
 Rule has the following fields:
@@ -49,18 +51,19 @@ Conditions seperated by:
 
 Conditions:
 
-| Condition | Arguments        | Description                                          |
-| --------- | ---------------- | ---------------------------------------------------- |
-| header    | `<name> <value>` | match when request header `<name>` equals `<value>`  |
-| query     | `<name> <value>` | match when query parameter `<name>` equals `<value>` |
-| cookie    | `<name> <value>` | match when cookie `<name>` equals `<value>`          |
-| form      | `<name> <value>` | match when form value `<name>` equals `<value>`      |
-| postform  | `<name> <value>` | match when form value `<name>` equals `<value>`      |
-| method    | `<method>`       | match when request method equals `<method>`          |
-| path      | `<path>`         | match when request path equals `<path>`              |
-| remote    | `<ip \| cidr>`   | match when client IP matches `<ip>` or `<cidr>`      |
+| Condition  | Arguments                      | Description                                                                                                                   |
+| ---------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| header     | `<name> <value>`               | match when request header `<name>` equals `<value>`                                                                           |
+| query      | `<name> <value>`               | match when query parameter `<name>` equals `<value>`                                                                          |
+| cookie     | `<name> <value>`               | match when cookie `<name>` equals `<value>`                                                                                   |
+| form       | `<name> <value>`               | match when form value `<name>` equals `<value>`                                                                               |
+| postform   | `<name> <value>`               | match when form value `<name>` equals `<value>`                                                                               |
+| method     | `<method>`                     | match when request method equals `<method>`                                                                                   |
+| path       | `<path>`                       | match when request path equals `<path>`                                                                                       |
+| remote     | `<ip \| cidr>`                 | match when client IP matches `<ip>` or `<cidr>`                                                                               |
+| basic_auth | `<username> <hashed_password>` | match when request basic auth username equals `<username>` and password equals `<hashed_password>`, password is bcrypt hashed |
 
-`postform` vs `form`:
+### `postform` vs `form`
 
 They both returns the first value for the named component of
 
@@ -69,7 +72,26 @@ They both returns the first value for the named component of
   2. query parameters (always)
   3. `multipart/form-data` form body (always)
 
-- `form`: the `POST`, `PUT`, or `PATCH` request body
+  - `form`: the `POST`, `PUT`, or `PATCH` request body
+
+### Basic auth
+
+`<hashed_password>` can be generated with `htpasswd -nbB '' <password>` and remove the `:` at the beginning
+
+Example basic auth rule:
+```yaml
+services:
+  app:
+    container_name: app
+    ...
+    labels:
+      proxy.app.rules: |
+        - name: default
+          do: require_basic_auth any
+        - name: auth
+          on: basic_auth user1 "$2y$0..." | basic_auth user2 "$2y$0..."
+          do: bypass
+```
 
 ### Do
 
@@ -95,14 +117,23 @@ They both returns the first value for the named component of
 
 Actions:
 
-| Action   | Arguments        | Returns | Description                                               |
-| -------- | ---------------- | ------- | --------------------------------------------------------- |
-| rewrite  | `<from> <to>`    | false   | rewrite request path from `<from>` to `<to>`              |
-| serve    | `<path>`         | true    | serve static files / directory from `<path>`              |
-| proxy    | `<target>`       | true    | proxy request to `<target>`                               |
-| redirect | `<url \| path>`  | true    | redirect request to absolute `<url>` or relative `<path>` |
-| error    | `<status> <msg>` | true    | respond with status code `<status>` and `<msg>`           |
-| bypass   |                  | true    | pass request to reverse proxy                             |
+| Action             | Arguments               | Returns | Description                                               |
+| ------------------ | ----------------------- | ------- | --------------------------------------------------------- |
+| rewrite            | `<from> <to>`           | false   | rewrite request path from `<from>` to `<to>`              |
+| serve              | `<path>`                | true    | serve static files / directory from `<path>`              |
+| proxy              | `<target>`              | true    | proxy request to `<target>`                               |
+| redirect           | `<url \| path>`         | true    | redirect request to absolute `<url>` or relative `<path>` |
+| error              | `<status> <msg>`        | true    | respond with status code `<status>` and `<msg>`           |
+| require_basic_auth | `<realm>`               | true    | require basic auth with realm `<realm>`                   |
+| set                | `<field> <key> <value>` | false   | set `<field>` `<key>` to `<value>`                        |
+| add                | `<field> <key> <value>` | false   | add `<value>` to `<field>` `<key>`                        |
+| remove             | `<field> <key>`         | false   | remove `<key>` from `<field>`                             |
+| bypass             |                         | true    | pass request to reverse proxy                             |
+
+#### Set/Add/Remove fields
+- `headers`
+- `query`
+- `cookies`
 
 ## Examples
 
