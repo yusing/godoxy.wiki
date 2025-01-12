@@ -65,6 +65,8 @@ To explicitly enable **GoDoxy** for a container:
 - **(GoDoxy < v0.8.2)** set label `proxy.aliases`
 - **(GoDoxy >= v0.8.2)** set any label starting with `proxy.`
 
+**By default you can access your services at: `<container_name>.yourdomain.com`**
+
 ## Use JSON Schema
 
 Using JSON schema allows static checking in IDEs. For VSCode, copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/blob/v0.8/.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
