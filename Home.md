@@ -49,6 +49,22 @@
 
 For `GODOXY_API_JWT_SECRET`, you can generate one with `openssl rand -base64 32` if you want to enable authentication in WebUI.
 
+## Behaviors
+
+All docker containers are proxied by default, **except any of the following is true**:
+
+- label `proxy.exclude` is **true**
+- **GoDoxy** is **NOT explicit enabled** for container, but
+  - it's from a provider in **explicit mode** (**`!`** at the end of provider name, means explicit only), **OR**
+  - container is detected as a database (from mountpoints and exposed ports)
+- container name has suffix `-old` (temporary container when container being renamed, etc.)
+- **(For remote docker provider)** container don't have any port mapped to host
+
+To explicitly enable **GoDoxy** for a container:
+
+- **(GoDoxy < v0.8.2)** set label `proxy.aliases`
+- **(GoDoxy >= v0.8.2)** set any label starting with `proxy.`
+
 ## Use JSON Schema
 
 Using JSON schema allows static checking in IDEs. For VSCode, copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/blob/v0.8/.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs

@@ -1,16 +1,5 @@
 # Docker compose
 
-## Behaviors
-
-All docker containers are proxied / port forwarded by default, **except any of the following is true**:
-
-- label `proxy.exclude` is **true**
-- label `proxy.aliases` is not set **(not explicit)**, but
-  - it's from a provider in explicit mode (**`!`** at the end of provider name, means explicit only), **OR**
-  - container is detected as a database (from mountpoints and exposed ports)
-- container name has suffix `-old` (temporary container when container being renamed, etc.)
-- **(For remote docker provider)** container don't have any port mapped to host
-
 ## Prerequisites
 
 In order for labels to work correctly in `compose.yml`:
@@ -37,8 +26,8 @@ There are three types of label syntaxes:
        ...
        labels:
          proxy.app.middlewares.request.set_headers: |
-           X-Custom-Header1: value1
-           X-Custom-Header2: value2
+           - X-Custom-Header1: value1
+           - X-Custom-Header2: value2
    ```
 3. mixed
    ```yaml
@@ -78,7 +67,7 @@ There are three types of label syntaxes:
 | `proxy.#<index>.<property>` | set field for specific alias at index (starting from **1**)                                                                                                         | `proxy.#3.port`                           | N/A                         | N/A                                                                       |
 | `proxy.*.<property>`        | set field for all aliases                                                                                                                                           | `proxy.*.set_headers`                     | N/A                         | N/A                                                                       |
 
-**Note that if `alias` of `proxy.<alias>.<property>` is not in `proxy.aliases` it will be creted automatically**
+**Note that if `alias` of `proxy.<alias>.<property>` is not in `proxy.aliases` it will be created automatically**
 
 See also:
 

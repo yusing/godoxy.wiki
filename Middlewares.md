@@ -2,53 +2,86 @@
 
 Middleware names are case / snake insensitive, `redirectHTTP`, `redirect_http`, `RedirectHttp` are all equivalent
 
-**Note: middleware execution does not follow labels / yaml order, if order matters, use [middleware compose](Middleware-Compose)**
+**Note: middleware execution does not follow labels / yaml order, if order matters, use middleware compose**
 
-## Use case example
+## Usage
 
-### Docker compose
+Middlewares can be used in the following ways:
 
-Authentik (untested, experimental)
+- entrypoint middlewares
+- docker labels
+- include files
+- middleware compose - standalone files under `config/middlewares`
+  ```yaml
+  # syntax
+  <name>:
+    - use: <middleware>
+      <option1>: <value1>
+      <option2>: <value2>
+      ...
+
+  # config/middlewares/whitelist.yml
+  whitelistWithCFIP:
+    - use: CloudflareRealIP
+    - use: CIDRWhitelist
+      allow:
+        - 127.0.0.1
+        - 223.0.0.0/8
+
+  # Add them in your route
+  # docker compose
+  services:
+    app:
+      labels:
+        proxy.#1.middlewares.whitelistWithCFIP@file:
+  # include file
+  app:
+    middlewares:
+      whitelistWithCFIP:
+  # entrypoint
+  entrypoint:
+    middlewares:
+      whitelistWithCFIP:
+  ```
+
+## Examples
 
 ```yaml
-# docker compose
+# docker compose - full namespace
 services:
   ...
   server:
     ...
-    container_name: authentik
+    container_name: server
     labels:
-      proxy.authentik.middlewares.redirect_http:
-      proxy.authentik.middlewares.set_x_forwarded:
-      proxy.authentik.middlewares.modify_request.add_headers: |
-        Strict-Transport-Security: "max-age=63072000" always
+      proxy.server.middlewares.redirect_http:
+      proxy.server.middlewares.cidr_whitelist.allow:
+        - 127.0.0.1
+        - 10.0.0.0/16
 
-  whoami:
-    image: containous/whoami
-    container_name: whoami
-    ports:
-      - 80
+# docker compose - inline yaml
+services:
+  ...
+  server:
+    ...
+    container_name: server
     labels:
-      proxy.#1.middlewares.forward_auth.address: https://your_authentik_forward_address
-      proxy.#1.middlewares.forward_auth.trustForwardHeader: true
-      proxy.#1.middlewares.forward_auth.authResponseHeaders: |
-        X-authentik-username
-        X-authentik-groups
-        X-authentik-email
-        X-authentik-name
-        X-authentik-uid
-        X-authentik-jwt
-        X-authentik-meta-jwks
-        X-authentik-meta-outpost
-        X-authentik-meta-provider
-        X-authentik-meta-app
-        X-authentik-meta-version
-    restart: unless-stopped
-```
+      proxy.server.middlewares: |
+        redirect_http:
+        cidr_whitelist:
+          allow:
+            - 127.0.0.1
+            - 10.0.0.0/16
 
-### Include file
+# config.yml
+entrypoint:
+  middlewares:
+    - use: cidr_whitelist
+      allow:
+        - 127.0.0.1
+        - 10.0.0.0/16
 
-```yaml
+# include file
 openai:
   host: https://api.openai.com/
   middlewares:
