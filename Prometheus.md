@@ -4,7 +4,7 @@
 
 To enable prometheus monitoring, set `GODOXY_PROMETHEUS_ADDR` environment variable (e.g. `:9090`)
 
-[See Grafana dashboard template](https://github.com/yusing/go-proxy/blob/v0.8/examples/grafana_template.json)
+[See Grafana dashboard template](https://github.com/yusing/go-proxy/blob/v0.9/examples/grafana_template.json)
 
 ## Example
 

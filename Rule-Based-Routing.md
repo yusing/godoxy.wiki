@@ -1,8 +1,6 @@
 # Rule based routing
 
-**Experimental, current available on nightly image `yusing/godoxy-nightly`**
-
-**Everything, including syntax, may change until this feature is considered user-friendly, complete and stable.**
+**Experimental, not fully tested. Everything, including syntax, may change until it is considered complete and stable.**
 
 ## Fields
 
@@ -42,6 +40,7 @@ Supported escape sequences:
 ### On
 
 Conditions seperated by:
+
 - `|` will be considered as **OR**
 - lines will be considered as **AND**
 
@@ -68,6 +67,7 @@ Conditions:
 They both returns the first value for the named component of
 
 - `postform` has the precedence order:
+
   1. `application/x-www-form-urlencoded` form body (`POST`, `PUT`, `PATCH` only)
   2. query parameters (always)
   3. `multipart/form-data` form body (always)
@@ -79,6 +79,7 @@ They both returns the first value for the named component of
 `<hashed_password>` can be generated with `htpasswd -nbB '' <password>` and remove the `:` at the beginning
 
 Example basic auth rule:
+
 ```yaml
 services:
   app:
@@ -131,6 +132,7 @@ Actions:
 | bypass             |                         | true    | pass request to reverse proxy                             |
 
 #### Set/Add/Remove fields
+
 - `headers`
 - `query`
 - `cookies`

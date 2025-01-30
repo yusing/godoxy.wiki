@@ -1,53 +1,62 @@
-# Welcome to the GoDoxy v0.8 wiki
+# Welcome to the GoDoxy v0.9 wiki
 
 ## Docker Image
 
 **Stable**
 
--   Proxy: `ghcr.io/yusing/go-proxy:latest`
--   Frontend: `ghcr.io/yusing/go-proxy-frontend:latest`
+- Proxy: `ghcr.io/yusing/go-proxy:latest`
+- Frontend: `ghcr.io/yusing/go-proxy-frontend:latest`
 
-**Nightly (unstable)**
+**Nightly (experimental)**
 
--   Proxy: `yusing/godoxy-nightly`
--   Frontend: `yusing/godoxy-frontend-nightly`
+- Proxy: `yusing/godoxy-nightly`
+- Frontend: `yusing/godoxy-frontend-nightly`
 
 ## Known issues
 
--   WebUI does not work when `GODOXY_API_ADDR` is changed _(wip)_
--   Idlewatcher may not work with streams (TCP / UDP) _(wip)_
-
-## Commands line arguments
-
-| Argument          | Description                                                                                        | Example                           |
-| ----------------- | -------------------------------------------------------------------------------------------------- | --------------------------------- |
-| empty             | start proxy server                                                                                 |                                   |
-| `validate`        | validate config and exit                                                                           |                                   |
-| `reload`          | trigger a force reload of config                                                                   |                                   |
-| `ls-config`       | list config and exit                                                                               | `godoxy ls-config \| jq`          |
-| `ls-routes`       | list proxy entries and exit                                                                        | `godoxy ls-routes \| jq`          |
-| `ls-icons`        | list icons from [dashboard-icons](https://github.com/walkxcode/dashboard-icons/tree/main) and exit | `godoxy ls-icons \| grep adguard` |
-| `debug-ls-mtrace` | list middleware trace **(works only in debug mode)**                                               | `godoxy debug-ls-mtrace \| jq`    |
-
-**Create shell alias like `alias godoxy="docker exec godoxy /app/godoxy"` then run with `godoxy <command>`**
+- WebUI does not work when `GODOXY_API_ADDR` is changed _(wip)_
+- Idlewatcher may not work with streams (TCP / UDP) _(wip)_
 
 ## Environment variables
 
-**Note: it also checks for environment variables prefixed with old `GOPROXY_`, or without prefix**
+### Core
 
-| Environment Variable       | Description                                 | Default                    | Values        |
-| -------------------------- | ------------------------------------------- | -------------------------- | ------------- |
-| `GODOXY_DEBUG`             | enable debug behaviors                      | `false`                    | boolean       |
-| `GODOXY_API_JWT_SECRET`    | base64 JWT secret for api server            | empty (disable WebUI auth) | string        |
-| `GODOXY_API_JWT_TOKEN_TTL` | JWT token TTL                               | `1h`                       | duration      |
-| `GODOXY_API_USER`          | API/WebUI login username                    | `admin`                    | string        |
-| `GODOXY_API_PASSWORD`      | API/WebUI login password                    | `password`                 | string        |
-| `GODOXY_HTTP_ADDR`         | http server listening address               | `:80`                      | `[host]:port` |
-| `GODOXY_HTTPS_ADDR`        | https server listening address (if enabled) | `:443`                     | `[host]:port` |
-| `GODOXY_API_ADDR`          | api server listening address                | `127.0.0.1:8888`           | `[host]:port` |
-| `GODOXY_PROMETHEUS_ADDR`   | Prometheus metrics server listening address | empty _(disabled)_         | `[host]:port` |
+**Note: it also checks for environment variables with old prefix `GOPROXY_`, or without prefix like `API_USER`**
+
+| Environment Variable     | Description                                 | Default            | Values        |
+| ------------------------ | ------------------------------------------- | ------------------ | ------------- |
+| `GODOXY_HTTP_ADDR`       | http server listening address               | `:80`              | `[host]:port` |
+| `GODOXY_HTTPS_ADDR`      | https server listening address (if enabled) | `:443`             | `[host]:port` |
+| `GODOXY_API_ADDR`        | api server listening address                | `127.0.0.1:8888`   | `[host]:port` |
+| `GODOXY_PROMETHEUS_ADDR` | Prometheus metrics server listening address | empty _(disabled)_ | `[host]:port` |
+| `GODOXY_DEBUG`           | enable debug behaviors                      | `false`            | boolean       |
+
+### Authentication
+
+#### Default
+
+| Environment Variable       | Description                      | Default                    | Values   |
+| -------------------------- | -------------------------------- | -------------------------- | -------- |
+| `GODOXY_API_JWT_SECRET`    | base64 JWT secret for api server | empty (disable WebUI auth) | string   |
+| `GODOXY_API_JWT_TOKEN_TTL` | JWT token TTL                    | `1h`                       | duration |
+| `GODOXY_API_USER`          | API/WebUI login username         | `admin`                    | string   |
+| `GODOXY_API_PASSWORD`      | API/WebUI login password         | `password`                 | string   |
 
 For `GODOXY_API_JWT_SECRET`, you can generate one with `openssl rand -base64 32` if you want to enable authentication in WebUI.
+
+#### OIDC
+
+**When `OIDC` is enabled `GODOXY_API_*` will be ignored.**
+
+| Environment Variable         | Description                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| `GODOXY_OIDC_ISSUER_URL`     | OIDC issuer URL                                                                   |
+| `GODOXY_OIDC_LOGOUT_URL`     | OIDC logout URL (optional, set if your OIDC provider supports it, e.g. Authentik) |
+| `GODOXY_OIDC_CLIENT_ID`      | OIDC client ID                                                                    |
+| `GODOXY_OIDC_CLIENT_SECRET`  | OIDC client secret                                                                |
+| `GODOXY_OIDC_REDIRECT_URL`   | OIDC redirect URL                                                                 |
+| `GODOXY_OIDC_ALLOWED_USERS`  | OIDC allowed users (optional when `ALLOWED_GROUPS` is set)                        |
+| `GODOXY_OIDC_ALLOWED_GROUPS` | OIDC allowed groups (optional when `ALLOWED_USERS` is set)                        |
 
 ## Behaviors
 
@@ -62,14 +71,10 @@ All docker containers are proxied by default, **except any of the following is t
 
 To explicitly enable **GoDoxy** for a container:
 
-- **(GoDoxy < v0.8.2)** set label `proxy.aliases`
-- **(GoDoxy >= v0.8.2)** set any label starting with `proxy.`
+- **(GoDoxy < v0.9)** set label `proxy.aliases`
+- **(GoDoxy >= v0.9)** set any label starting with `proxy.`
 
 **By default you can access your services at: `<container_name>.yourdomain.com`**
-
-## Use JSON Schema
-
-Using JSON schema allows static checking in IDEs. For VSCode, copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/blob/v0.8/.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
 
 ## GoDoxy Docker Compose Examples
 
@@ -131,11 +136,29 @@ services:
       - /shared/godoxy/error_pages:/app/error_pages
 ```
 
+## Commands line arguments
+
+| Argument          | Description                                          | Example                           |
+| ----------------- | ---------------------------------------------------- | --------------------------------- |
+| empty             | start proxy server                                   |                                   |
+| `validate`        | validate config and exit                             |                                   |
+| `reload`          | trigger a force reload of config                     |                                   |
+| `ls-config`       | list config and exit                                 | `godoxy ls-config \| jq`          |
+| `ls-routes`       | list proxy entries and exit                          | `godoxy ls-routes \| jq`          |
+| `ls-icons`        | list icons from selfh.st and walkxcode and exit      | `godoxy ls-icons \| grep adguard` |
+| `debug-ls-mtrace` | list middleware trace **(works only in debug mode)** | `godoxy debug-ls-mtrace \| jq`    |
+
+**Create shell alias like `alias godoxy="docker exec godoxy /app/godoxy"` then run with `godoxy <command>`**
+
+## Use JSON Schema in IDEs
+
+Using JSON schema allows static checking in IDEs. For VSCode, copy [`.vscode/settings.example.json`](https://github.com/yusing/go-proxy/blob/v0.9/.vscode/settings.example.json) to `.vscode/settings.json` and modify it to fit your needs
+
 See also:
 
--   [Config file example](Configurations#config-file-example)
--   [Label syntax](Docker-compose#label-syntax)
--   [Custom Error Page](Middlewares#Custom-error-pages)
--   [Proxy Properties](Proxy-Properties)
--   [Homepage Properties](Homepage-configurations#properties)
--   [Health monitoring](Health-monitoring)
+- [Config file example](Configurations#config-file-example)
+- [Label syntax](Docker-compose#label-syntax)
+- [Custom Error Page](Middlewares#Custom-error-pages)
+- [Proxy Properties](Proxy-Properties)
+- [Homepage Properties](Homepage-configurations#properties)
+- [Health monitoring](Health-monitoring)
