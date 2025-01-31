@@ -134,6 +134,7 @@ services:
       - /shared/godoxy/config:/app/config
       - /shared/godoxy/certs:/app/certs
       - /shared/godoxy/error_pages:/app/error_pages
+      - /shared/godoxy/logs:/app/logs
 ```
 
 ## Commands line arguments

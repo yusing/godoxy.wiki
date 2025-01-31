@@ -93,7 +93,7 @@ entrypoint:
 
   access_log:
     format: combined
-    path: /app/logs/access.json.log
+    path: /app/logs/access.log
     filters: ...
     fields: ...
 ```
