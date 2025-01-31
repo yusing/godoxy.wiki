@@ -1,33 +1,64 @@
-# Notification
+# Notifications
 
-## Prerequisites
+## What is a Notification?
 
-To enable notification, complete `providers.notification` section in `config.yml`
+A notification is a type of message sent to users to inform them about an event, update, or action **(currently used for notifying app health status changes)**.
 
-```yaml
-notification:
-  - name: gotify
-    provider: gotify
-    url: https://gotify.my.site
-    token: abcdef.12345
-  - name: discord
-    provider: webhook
-    url: https://discord.com/api/webhooks/...
-    template: discord
-```
+## Enabling Notifications
 
-## Gotify Fields
+To enable notifications, you need to configure it in your `config.yml` file. Follow these steps:
 
-| Field    | Description          | Required | Allowed values |
-| -------- | -------------------- | -------- | -------------- |
-| name     | name of the provider | Yes      |                |
-| provider |                      | Yes      | `gotify`       |
-| url      | gotify URL           | Yes      | Full URL       |
-| token    | gotify token         | Yes      |                |
+1. **Open `config/config.yml`:**
+   Open it with WebUI config editor or a text editor.
 
-## Webhook provider
+2. **Add Gotify Notification Configuration:**
+   ![Gotify Notification](images/config/gotify-notification.png)
+   Or add the following configuration for Gotify:
 
-### Webhook Fields
+   ```yaml
+   notification:
+     - name: gotify
+       provider: gotify
+       url: https://gotify.my.site
+       token: abcdef.12345
+   ```
+
+3. **Add Discord Notification Configuration:**
+   ![Discord Notification](images/config/discord-notification.png)
+   Or add the following configuration for Discord:
+   ```yaml
+   notification:
+     - name: discord
+       provider: webhook
+       url: https://discord.com/api/webhooks/...
+       template: discord
+   ```
+
+### Gotify Provider
+
+- Set a `name` for your provider (e.g., `gotify`).
+- Set the `provider` to `gotify`.
+- Set the `url` to the address where Gotify is hosted.
+- Set the `token` which is used to authenticate.
+
+### Discord Provider
+
+- Set a `name` for your provider (e.g., `discord`).
+- Set the `provider` to `webhook`.
+- Set the `url` which is the webhook address for your Discord channel.
+- Set the `template` to `discord` to use Discord formatting.
+
+### Other webhook providers
+
+- Set a `name` for your provider (e.g., `slack`).
+- Set the `provider` to `webhook`.
+- Set the `url` which is the webhook address for your Slack channel.
+- Set the `payload` to appropriate JSON body for your webhook provider.
+- Set the `token` if your provider requires authentication.
+
+### Full Webhook documentation
+
+#### Webhook fields
 
 | Field      | Description            | Required                       | Allowed values   |
 | ---------- | ---------------------- | ------------------------------ | ---------------- |
@@ -38,14 +69,14 @@ notification:
 | token      | webhook token          | No                             |                  |
 | payload    | webhook payload        | No **(if `template` is used)** | valid json       |
 | method     | webhook request method | No                             | `GET POST PUT`   |
-| mime_type  | mime type              | No                             |                  |
+| mime_type  | MIME type              | No                             |                  |
 | color_mode | color mode             | No                             | `hex` `dec`      |
 
-### Available payload variables
+#### Available Payload Variables
 
-| Variable | Description                 | Format                               |
-| -------- | --------------------------- | ------------------------------------ |
-| $title   | message title               | json string                          |
-| $message | message in markdown format  | json string                          |
-| $fields  | extra fields in json format | json object                          |
-| $color   | embed color by `color_mode` | `0xff0000` (hex) or `16711680` (dec) |
+When using a webhook payload, you can include the following variables:
+
+- **$title:** Title of the message.
+- **$message:** Message in Markdown format.
+- **$fields:** Additional fields in JSON format.
+- **$color:** Color of the message in `hex` (e.g., `#ff0000`) or `dec` (e.g., `16711680`).

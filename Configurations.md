@@ -1,6 +1,8 @@
 # Configurations
 
-## Config file
+## Basic Config File
+
+Here's a simple example of a configuration file:
 
 ```yaml
 providers:
@@ -8,78 +10,75 @@ providers:
     local: $DOCKER_HOST
 ```
 
-### Config file structure
+### Understanding the Config File
 
-The `config.yml` contains the following main sections:
+The `config.yml` file is divided into several sections:
 
-- [`autocert`](#autocert-config): cert config _(optional)_
-- [`entrypoint`](#entrypoint-config): entrypoint config _(optional)_
-  - `middlewares`: middleware definitions _(optional)_
-  - `access_log`: access log config _(optional)_
-- [`providers`](#orchestrators): orchestrators **(required)**
-  - `include`: standalone files other than `config.yml` under `config/` _(optional)_
-  - `docker`: docker providers _(optional)_
-  - `notification`: notification config _(optional)_
-- [`match_domains`](#match-domains): a list of domains to match _(optional)_
-- [`homepage`](#homepage-configurations): homepage config _(optional)_
+- **autocert**: Handles SSL certificate settings. _Optional_.
+- **entrypoint**: Manages GoDoxy entrypoints (port 80 and 443). _Optional_.
+  - **middlewares**: Defines middleware settings. _Optional_.
+  - **access_log**: Configures access logs. _Optional_.
+- **providers**: Sets up orchestrators. This is **required**.
+  - **include**: Includes static route configuration files. _Optional_.
+  - **docker**: Configures Docker providers. _Optional_.
+  - **notification**: Configures notifications for health monitoring. _Optional_.
+- **match_domains**: List of domains to match. _Optional_.
+- **homepage**: Configures homepage settings. _Optional_.
 
-### autocert config
+### SSL Certificate (autocert)
 
-See also:
+For SSL certificates, you can either use an existing one or set up automatic certificates.
 
-- [Certificates and domain matching](Certificates-and-domain-matching)
-
-#### Use existing SSL cert
+#### Using an Existing SSL Certificate
 
 ```yaml
 autocert:
   provider: local
-
-  cert_path: certs/cert.crt # change it only when needed
-  key_path: certs/priv.key # change it only when needed
+  # path relative to /app
+  cert_path: certs/cert.crt
+  key_path: certs/priv.key
 ```
 
-#### Automatic SSL cert with cloudflare
+#### Automatic SSL with Cloudflare
 
 ```yaml
 autocert:
   provider: cloudflare
-  email: abc@gmail.com # ACME Email
-  domains: # a list of domains for cert registration
-    - "*.y.z"
+  email: your-email@example.com
+  domains:
+    - "*.yourdomain.com"
   options:
-    auth_token: c1234565789-abcdefghijklmnopqrst # your zone API token
+    auth_token: your-zone-api-token
 ```
 
-#### Automatic SSL cert with other DNS providers
+![Cloudflare autocert](images/config/cf-autocert.png)
 
-check [this](Supported-DNS‐01-Providers)
+#### Automatic SSL with other DNS providers
 
-#### autocert troubleshooting
+Check on WebUI or [Supported-DNS‐01-Providers](Supported-DNS‐01-Providers)
 
-If you have error obtaining cert, try the following:
+#### Troubleshooting SSL Issues
 
-- set `LEGO_DISABLE_CNAME_SUPPORT=1` if your domain has a CNAME record
-- try another dns server
+If you encounter issues, try these steps:
 
-```yaml
-services:
-  app:
-    container_name: godoxy
-    ...
-    environment:
-      - LEGO_DISABLE_CNAME_SUPPORT=1
-    dns:
-      - 1.1.1.1
-      - 1.1.1.2
-```
+- Set `LEGO_DISABLE_CNAME_SUPPORT=1` if your domain has a CNAME record.
+- Use a different DNS server.
 
-### Entrypoint config
+  ```yaml
+  services:
+    app:
+      container_name: godoxy
+      ...
+      environment:
+        - LEGO_DISABLE_CNAME_SUPPORT=1
+      dns:
+        - 1.1.1.1
+        - 1.1.1.2
+  ```
 
-Check also:
+### Entrypoint Configuration
 
-- [Middleware definitions](Middlewares)
-- [Access log](Access-Log)
+This section defines how your application handles incoming requests.
 
 ```yaml
 entrypoint:
@@ -99,14 +98,13 @@ entrypoint:
     fields: ...
 ```
 
-[🔼Back to top](#configurations)
+### Setting Up Providers
 
-### Orchestrators
+This part defines how your application should interact with other services.
 
-See also:
-
-- [Notifications](Notifications)
-- [Include file examples](#include-file-examples)
+- **include**: Includes static route configuration files. _Optional_.
+- **docker**: Configures Docker providers. _Optional_.
+- **notification**: Configures notifications for health monitoring. _Optional_.
 
 ```yaml
 providers:
@@ -115,58 +113,45 @@ providers:
     - file2.yml
 
   docker:
-    # $DOCKER_HOST implies environment variable `DOCKER_HOST` or unix:///var/run/docker.sock (by default)
     local: $DOCKER_HOST
-
-    # explicit only mode:
-    # only containers with explicit aliases will be proxied
-    # add "!" after provider name to enable explicit only mode
-    local!: $DOCKER_HOST
-
-    # add more docker providers if needed
-    # for address format, see https://docs.docker.com/reference/cli/dockerd/
-    #
     remote-1: tcp://10.0.2.1:2375
     remote-2: ssh://root:1234@10.0.2.2
 
   notification:
     - name: gotify
       provider: gotify
-      url: https://gotify.my.site
-      token: abcdef.12345
-    - name: discord
-      provider: webhook
-      url: https://discord.com/api/webhooks/...
-      template: discord
-    # more are coming...
+      url: https://gotify.example.com
+      token: your-token
 ```
 
-### Match Domains
+![Providers](images/config/providers.png)
 
-See also:
+### Domain Matching
 
-- [Certificates and domain matching](Certificates-and-domain-matching)
+Specify which domains your application should respond to.
 
 ```yaml
 match_domains:
-  - my.site
-  - node1.my.app
+  - yourdomain.com
+  - subdomain.yourapp.com
 ```
 
-### Homepage Configurations
+See also: [Certificates and domain matching](Certificates-and-domain-matching)
+
+### Homepage Settings
+
+Configure how GoDoxy handles the WebUI App dashboard.
 
 ```yaml
 homepage:
-  use_default_categories: true # default
+  use_default_categories: true
 ```
 
-[🔼Back to top](#configurations)
+### Multi Docker Nodes Setup
 
-## Multi docker nodes setup
+To set up multiple Docker nodes, run the following docker compose file on the other node:
 
-On the other node, e.g. _server-1_ running on `10.0.0.2`, run this docker compose
-
-```yml
+```yaml
 docker-proxy:
   container_name: docker-proxy
   image: tecnativa/docker-socket-proxy
@@ -175,39 +160,24 @@ docker-proxy:
     - ALLOW_START=1
     - ALLOW_STOP=1
     - ALLOW_RESTARTS=1
-    - CONTAINERS=1
-    - EVENTS=1
-    - PING=1
-    - POST=1
-    - VERSION=1
   volumes:
     - /var/run/docker.sock:/var/run/docker.sock
   restart: always
   ports:
-    - 10.0.0.2:2375:2375
-
-    # or less secure way
-    # - 2375:2375
+    - <ip>:2375:2375
 ```
 
-Add it into your `config.yml` under `providers.docker`
+Add this to your `config.yml` under `providers.docker`:
 
-```yml
+```yaml
 providers:
-  include:
-    ...
   docker:
-    ...
-    server-1: tcp://10.0.0.2:2375
+    server-1: tcp://<ip>:2375
 ```
 
-[🔼Back to top](#configurations)
+### Example Configurations
 
-## Include file examples
-
-### Simple
-
-`example.y.z` -> `https://localhost:8989`
+#### Simple Example
 
 ```yaml
 example:
@@ -215,30 +185,25 @@ example:
   port: 8989
 ```
 
-### Advanced
+#### Advanced Example
 
 Like in docker compose, you can use x-properties in include files
 
 ```yaml
-x-proxy: &proxy # this will be ignored in GoDoxy
+x-proxy: &proxy # ignored
   scheme: https
-  healthcheck:
-    disable: true
   middlewares:
     hideXForwarded:
     modifyRequest:
       setHeaders:
         Host: $req_host
 
-api.openai.com:
-  <<: *proxy # extends from x-proxy
-  host: api.openai.com
-api.groq.com:
-  <<: *proxy # extends from x-proxy
-  host: api.groq.com
+api.example.com:
+  <<: *proxy # inherit from proxy
+  host: api.example.com
 ```
 
-### Full example
+#### Full Example
 
 ```yaml
 example: # matching `example.y.z`
