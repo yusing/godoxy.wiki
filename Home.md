@@ -64,6 +64,12 @@ You will have to add two "Allowed Callback URL"s in your OIDC provider:
 - `https://*.domain.com/auth/callback` This one is for other apps using middleware
   - On Authentik or those providers that support regex: `https:\/\/([^\.]+)\.yourdomain\.com\/(api\/)?auth\/callback`
 
+Authentik specific:
+ - Set Signing Key to "authentik Self-signed Certificate"
+ - Set Encryption Key to None
+ - Set Issuer mode to "Each provider has a different issuer, based on the application slug" if not already
+ 
+
 ## Behaviors
 
 All docker containers are proxied by default, **except any of the following is true**:
