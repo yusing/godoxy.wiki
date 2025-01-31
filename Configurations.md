@@ -160,11 +160,19 @@ docker-proxy:
     - ALLOW_START=1
     - ALLOW_STOP=1
     - ALLOW_RESTARTS=1
+    - CONTAINERS=1
+    - EVENTS=1
+    - PING=1
+    - POST=1
+    - VERSION=1
   volumes:
     - /var/run/docker.sock:/var/run/docker.sock
   restart: always
   ports:
     - <ip>:2375:2375
+
+    # or less secure way
+    # - 2375:2375
 ```
 
 Add this to your `config.yml` under `providers.docker`:
@@ -174,103 +182,3 @@ providers:
   docker:
     server-1: tcp://<ip>:2375
 ```
-
-### Example Configurations
-
-#### Simple Example
-
-```yaml
-example:
-  scheme: https
-  port: 8989
-```
-
-#### Advanced Example
-
-Like in docker compose, you can use x-properties in include files
-
-```yaml
-x-proxy: &proxy # ignored
-  scheme: https
-  middlewares:
-    hideXForwarded:
-    modifyRequest:
-      setHeaders:
-        Host: $req_host
-
-api.example.com:
-  <<: *proxy # inherit from proxy
-  host: api.example.com
-```
-
-#### Full Example
-
-```yaml
-example: # matching `example.y.z`
-  scheme: http
-  host: 10.0.0.254
-  port: 80
-  path_patterns: # Check https://pkg.go.dev/net/http#hdr-Patterns-ServeMux for syntax
-    - GET / # accept any GET request
-    - POST /auth # for /auth and /auth/* accept only POST
-    - GET /home/{$} # for exactly /home
-  healthcheck:
-    disabled: false
-    path: /
-    interval: 5s
-  load_balance:
-    link: app
-    mode: ip_hash
-    options:
-      header: X-Forwarded-For
-  middlewares:
-    cidr_whitelist:
-      allow:
-        - 127.0.0.1
-        - 10.0.0.0/8
-      status_code: 403
-      message: IP not allowed
-    hideXForwarded:
-  homepage:
-    name: Example App
-    icon: png/example.png
-    description: An example app
-    category: example
-  access_log:
-    buffer_size: 100
-    path: /var/log/example.log
-    filters:
-      status_codes:
-        values:
-          - 200-299
-          - 101
-      method:
-        values:
-          - GET
-      host:
-        values:
-          - example.y.z
-      headers:
-        negative: true
-        values:
-          - foo=bar
-          - baz
-      cidr:
-        values:
-          - 192.168.10.0/24
-    fields:
-      headers:
-        default: keep
-        config:
-          foo: redact
-      query:
-        default: drop
-        config:
-          foo: keep
-      cookies:
-        default: redact
-        config:
-          foo: keep
-```
-
-[🔼Back to top](#configurations)
