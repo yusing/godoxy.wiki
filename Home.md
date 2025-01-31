@@ -58,6 +58,12 @@ For `GODOXY_API_JWT_SECRET`, you can generate one with `openssl rand -base64 32`
 | `GODOXY_OIDC_ALLOWED_USERS`  | OIDC allowed users (optional when `ALLOWED_GROUPS` is set)                        |
 | `GODOXY_OIDC_ALLOWED_GROUPS` | OIDC allowed groups (optional when `ALLOWED_USERS` is set)                        |
 
+You will have to add two "Allowed Callback URL"s in your OIDC provider:
+
+- `https://godoxy.domain.com/api/auth/callback` This one is for WebUI and API
+- `https://*.domain.com/auth/callback` This one is for other apps using middleware
+  - On Authentik or those providers that support regex: `https:\/\/([^\.]+)\.yourdomain\.com\/(api\/)?auth\/callback`
+
 ## Behaviors
 
 All docker containers are proxied by default, **except any of the following is true**:
