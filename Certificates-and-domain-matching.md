@@ -2,7 +2,9 @@
 
 ## Certificates
 
-**GoDoxy** **DOES NOT** register certificate for **each route**. Instead, it registers for all `autocert.domains` in your `config.yml` into a single certificate. All HTTP(s) requests to **GoDoxy** will be handled by the same certificate. 
+- autocert **DOES NOT** register certificate for **each route**. Instead, it registers for all `autocert.domains` in your `config.yml` into a single certificate. All HTTP(s) requests to **GoDoxy** will be handled by the same certificate.
+
+- autocert uses https://github.com/go-acme/lego, just like Traefik and similar go written reverse proxies. It grabs a cert using ACME and Let's Encrypt by DNS-01 challenge. 
 
 ## Domain matching
 
