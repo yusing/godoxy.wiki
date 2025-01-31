@@ -6,6 +6,11 @@
 
 - autocert uses https://github.com/go-acme/lego, just like Traefik and similar go written reverse proxies. It grabs a cert using ACME and Let's Encrypt by DNS-01 challenge. 
 
+- autocert obtain / renew certificates automatically, with 1 hour cooldown for every failed requests. It only renew when these conditions are met:
+    - autocert is enabled but no certs are found under `certs/`
+    - `autocert.domains` does not match current certs
+    - certs are about to expire in a month
+
 ## Domain matching
 
 _(Docker only)_ By default, `proxy.aliases` is set to `container_name`.
