@@ -72,8 +72,8 @@ To enable notifications, you need to configure it in your `config.yml` file. Fol
 
 ### WebUI config example
 
-<img src="../images/config/gotify-notification.png" height="250" alt="Gotify Notification" title="Gotify Notification"/>
-<img src="../images/config/discord-notification.png" height="250" alt="Discord Notification" title="Discord Notification"/>
+<img src="images/config/gotify-notification.png" height="250" alt="Gotify Notification" title="Gotify Notification"/>
+<img src="images/config/discord-notification.png" height="250" alt="Discord Notification" title="Discord Notification"/>
 
 ### Full Webhook documentation
 
