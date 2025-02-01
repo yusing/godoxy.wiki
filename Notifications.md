@@ -23,7 +23,18 @@ To enable notifications, you need to configure it in your `config.yml` file. Fol
        token: abcdef.12345
    ```
 
-3. **Add Discord Notification Configuration:**
+3. **Add Ntfy Notification Configuration:**
+
+   ```yaml
+   notification:
+     - name: ntfy
+       provider: ntfy
+       url: https://ntfy.domain.com
+       topic: some-topic
+       # token: xxx # if your Ntfy is configured with access tokens
+   ```
+
+4. **Add Discord Notification Configuration:**
    ![Discord Notification](images/config/discord-notification.png)
    Or add the following configuration for Discord:
    ```yaml
@@ -40,6 +51,14 @@ To enable notifications, you need to configure it in your `config.yml` file. Fol
 - Set the `provider` to `gotify`.
 - Set the `url` to the address where Gotify is hosted.
 - Set the `token` which is used to authenticate.
+
+### Ntfy Provider
+
+- Set a `name` for your provider (e.g., `ntfy`).
+- Set the `provider` to `ntfy`.
+- Set the `url` to the address (without topic) where Ntfy is hosted.
+- Set the `topic` which is the message will be sent to.
+- Set the `token` if your server is configured with access tokens.
 
 ### Discord Provider
 
