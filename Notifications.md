@@ -12,9 +12,6 @@ To enable notifications, you need to configure it in your `config.yml` file. Fol
    Open it with WebUI config editor or a text editor.
 
 2. **Add Gotify Notification Configuration:**
-   ![Gotify Notification](images/config/gotify-notification.png)
-   Or add the following configuration for Gotify:
-
    ```yaml
    notification:
      - name: gotify
@@ -35,8 +32,6 @@ To enable notifications, you need to configure it in your `config.yml` file. Fol
    ```
 
 4. **Add Discord Notification Configuration:**
-   ![Discord Notification](images/config/discord-notification.png)
-   Or add the following configuration for Discord:
    ```yaml
    notification:
      - name: discord
@@ -74,6 +69,11 @@ To enable notifications, you need to configure it in your `config.yml` file. Fol
 - Set the `url` which is the webhook address for your Slack channel.
 - Set the `payload` to appropriate JSON body for your webhook provider.
 - Set the `token` if your provider requires authentication.
+
+### WebUI config example
+
+<img src="../images/config/gotify-notification.png" height="250" alt="Gotify Notification" title="Gotify Notification"/>
+<img src="../images/config/discord-notification.png" height="250" alt="Discord Notification" title="Discord Notification"/>
 
 ### Full Webhook documentation
 
