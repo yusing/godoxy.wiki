@@ -6,6 +6,28 @@
 - If docker healthcheck is enabled, it will be used first. In this case, `use_get` and `path` will be ignored.
 - In case docker healthcheck is not available (not enabled / failed to fetch), **GoDoxy** healthcheck will be used.
 
+## Implementation
+
+### HTTP healthcheck
+
+For HTTP healthcheck, GoDoxy uses `HEAD` (or `GET` if `use_get` is enabled) to send a request to the specified `path`.
+
+When server reply any result (even if status code is not 200), GoDoxy assumes the service is healthy.
+
+Otherwise (e.g. connection refused or timed out), GoDoxy assumes the service is unhealthy.
+
+### TCP/UDP healthcheck
+
+For TCP/UDP healthcheck, GoDoxy uses dials a TCP/UDP connection to upstream server.
+
+When connection is established, GoDoxy assumes the service is healthy.
+
+Otherwise, GoDoxy assumes the service is unhealthy.
+
+### File server healthcheck
+
+For file server healthcheck, GoDoxy checks if the root directory exists and is accessible by GoDoxy with `os.Stat`.
+
 ## Properties
 
 | Property | Description                                      | Default | Allowed Values / Syntax     |
