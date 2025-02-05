@@ -35,14 +35,27 @@
 
 #### Default
 
+1. set random JWT secret
+
+```shell
+sed -i "s|API_JWT_SECRET=.*|API_JWT_SECRET=$(openssl rand -base64 32)|g" .env
+```
+
+2. change username and password for WebUI authentication
+
+```shell
+USERNAME=admin
+PASSWORD=some-password
+sed -i "s|API_USERNAME=.*|API_USERNAME=${USERNAME}|g" .env
+sed -i "s|API_PASSWORD=.*|API_PASSWORD=${PASSWORD}|g" .env
+```
+
 | Environment Variable       | Description                      | Default                    | Values   |
 | -------------------------- | -------------------------------- | -------------------------- | -------- |
 | `GODOXY_API_JWT_SECRET`    | base64 JWT secret for api server | empty (disable WebUI auth) | string   |
 | `GODOXY_API_JWT_TOKEN_TTL` | JWT token TTL                    | `1h`                       | duration |
 | `GODOXY_API_USER`          | API/WebUI login username         | `admin`                    | string   |
 | `GODOXY_API_PASSWORD`      | API/WebUI login password         | `password`                 | string   |
-
-For `GODOXY_API_JWT_SECRET`, you can generate one with `openssl rand -base64 32` if you want to enable authentication in WebUI.
 
 #### OIDC
 
@@ -65,10 +78,10 @@ You will have to add two "Allowed Callback URL"s in your OIDC provider:
   - On Authentik or those providers that support regex: `https:\/\/([^\.]+)\.yourdomain\.com\/(api\/)?auth\/callback`
 
 Authentik specific:
- - Set Signing Key to "authentik Self-signed Certificate"
- - Set Encryption Key to None
- - Set Issuer mode to "Each provider has a different issuer, based on the application slug" if not already
- 
+
+- Set Signing Key to "authentik Self-signed Certificate"
+- Set Encryption Key to None
+- Set Issuer mode to "Each provider has a different issuer, based on the application slug" if not already
 
 ## Behaviors
 
